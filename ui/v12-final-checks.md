@@ -69,15 +69,15 @@ N05「手機可讀」原本只有瀏覽器模擬，這一節是實機補測。�
 
 | # | 步驟 | 通過條件 | 結果（✅／❌＋備註） |
 |---|---|---|---|
-| 1 | 手機瀏覽器開 `/research` | 頁面完整，左右不能滑動（沒有水平溢出） || ✅ 各頁都在螢幕寬度內，長公司名稱與版本 ID 換行顯示（見下列各張；沒有另拍頁首） |
-| 2 | 「收藏與已發布研究」看清單 | 有 2317、2330 兩份 LIVE，另有 3 份標「FIXTURE」的測試資料 || ✅ 2317、2330 標 LIVE＋已發布，卡片上有「預覽 PDF／下載 PDF」；2454、2330、2317 三份標 FIXTURE、寫「線上 PDF 尚未提供」（`screenshots/w12/phone/phone-2-list-live-…`、`phone-2-list-fixture-…`） |
-| 3 | 按 2330 的「開啟報告」 | 報告區顯示版本、資料截止、季度表、DCF；文字不被切掉 || ✅ 第 2 版（最新）、資料截止 2026/11/06 21:00、估值「市價高於模型估值」、DCF 每股 751.06 元；版本 ID 換行沒被切掉（`screenshots/w12/phone/phone-3-report-2330-…`） |
-| 4 | 點主張後面的來源 ID（例如 `ev-fwd1-2330-rev-202609`） | 抽屜打開，看得到「hash 吻合」「cutoff 前可得」和原文段落；「關閉」按得到 || ✅ 「hash 吻合」「cutoff 前可得」、來源版本 `ev-fwd1-2330-rev-202609`、原文段落、記錄 hash＝重算 hash；「關閉」在畫面內（`screenshots/w12/phone/phone-4-drawer-2330-…`） |
-| 5 | 按「預覽 PDF」 | 手機直接開啟 PDF，共 3 頁，中文正常 || ✅ Safari 直接開啟 PDF，第 1 頁中文正常，版本 ID 與報告 hash 和網頁相同（`screenshots/w12/phone/phone-5-pdf-preview-2330-…`） |
-| 6 | 回上一頁，按「下載 PDF」 | 手機存下 `2330-v2-rv-db6b0e1b-….pdf`，能用手機開啟 || ✅ 按下後 Safari 先直接顯示 PDF（`phone-6-pdf-download-2330-…`）；14:48 用分享 →「儲存到檔案」存下，「檔案」App 顯示 `2330-v2-rv-db6b0…fff453f`、376 KB（與原檔 376,205 bytes 相符），從「檔案」重新開啟為 1 of 3、中文正常（`phone-6-saved-in-files-…`、`phone-6-opened-from-files-…`） |
-| 7 | 同樣開 2317 報告與 PDF | 同上；估值寫「無法判定」並附原因 || ✅ 2317 第 2 版：估值「無法判定：TTM FCF ≤ 0，5 年持平情境不適用」並附收盤價；PDF 顯示「1 of 3」，中文正常（`screenshots/w12/phone/phone-7-report-2317-…`、`phone-7-pdf-2317-…`） |
-| 8 | 研究入口選一個 ★示範回放並開啟 | 顯示 REPLAY、Agent v2、預算條；不能送出研究 || ✅ ★示範：正常通過（CASE-04）：REPLAY、Agent v2、覆核通過（回放紀錄，不發布）、模型請求 6/8；入口上方寫「研究入口未啟用」（`screenshots/w12/phone/phone-8-replay-case04-…`） |
-| 9 | 每個步驟截一張圖 | 截圖存到 `screenshots/w12/phone/`（檔名 `phone-<步驟>-<手機型號>.png`） || ✅ 11 張存於 `screenshots/w12/phone/`（檔名結尾 `-iphone16.png`） |
+| 1 | 手機瀏覽器開 `/research` | 頁面完整，左右不能滑動（沒有水平溢出） | ✅ 各頁都在螢幕寬度內，長公司名稱與版本 ID 換行顯示（見下列各張；沒有另拍頁首） |
+| 2 | 「收藏與已發布研究」看清單 | 有 2317、2330 兩份 LIVE，另有 3 份標「FIXTURE」的測試資料 | ✅ 2317、2330 標 LIVE＋已發布，卡片上有「預覽 PDF／下載 PDF」；2454、2330、2317 三份標 FIXTURE、寫「線上 PDF 尚未提供」（`screenshots/w12/phone/phone-2-list-live-…`、`phone-2-list-fixture-…`） |
+| 3 | 按 2330 的「開啟報告」 | 報告區顯示版本、資料截止、季度表、DCF；文字不被切掉 | ✅ 第 2 版（最新）、資料截止 2026/11/06 21:00、估值「市價高於模型估值」、DCF 每股 751.06 元；版本 ID 換行沒被切掉（`screenshots/w12/phone/phone-3-report-2330-…`） |
+| 4 | 點主張後面的來源 ID（例如 `ev-fwd1-2330-rev-202609`） | 抽屜打開，看得到「hash 吻合」「cutoff 前可得」和原文段落；「關閉」按得到 | ✅ 「hash 吻合」「cutoff 前可得」、來源版本 `ev-fwd1-2330-rev-202609`、原文段落、記錄 hash＝重算 hash；「關閉」在畫面內（`screenshots/w12/phone/phone-4-drawer-2330-…`） |
+| 5 | 按「預覽 PDF」 | 手機直接開啟 PDF，共 3 頁，中文正常 | ✅ Safari 直接開啟 PDF，第 1 頁中文正常，版本 ID 與報告 hash 和網頁相同（`screenshots/w12/phone/phone-5-pdf-preview-2330-…`） |
+| 6 | 回上一頁，按「下載 PDF」 | 手機存下 `2330-v2-rv-db6b0e1b-….pdf`，能用手機開啟 | ✅ 按下後 Safari 先直接顯示 PDF（`phone-6-pdf-download-2330-…`）；14:48 用分享 →「儲存到檔案」存下，「檔案」App 顯示 `2330-v2-rv-db6b0…fff453f`、376 KB（與原檔 376,205 bytes 相符），從「檔案」重新開啟為 1 of 3、中文正常（`phone-6-saved-in-files-…`、`phone-6-opened-from-files-…`） |
+| 7 | 同樣開 2317 報告與 PDF | 同上；估值寫「無法判定」並附原因 | ✅ 2317 第 2 版：估值「無法判定：TTM FCF ≤ 0，5 年持平情境不適用」並附收盤價；PDF 顯示「1 of 3」，中文正常（`screenshots/w12/phone/phone-7-report-2317-…`、`phone-7-pdf-2317-…`） |
+| 8 | 研究入口選一個 ★示範回放並開啟 | 顯示 REPLAY、Agent v2、預算條；不能送出研究 | ✅ ★示範：正常通過（CASE-04）：REPLAY、Agent v2、覆核通過（回放紀錄，不發布）、模型請求 6/8；入口上方寫「研究入口未啟用」（`screenshots/w12/phone/phone-8-replay-case04-…`） |
+| 9 | 每個步驟截一張圖 | 截圖存到 `screenshots/w12/phone/`（檔名 `phone-<步驟>-<手機型號>.png`） | ✅ 11 張存於 `screenshots/w12/phone/`（檔名結尾 `-iphone16.png`） |
 
 記錄：手機型號 iPhone 16、系統版本（未記錄）、瀏覽器 Safari、日期時間 2026-12-02 14:38–14:48（截圖狀態列時間）、網路 4G 行動網路（不是本機、也不是同一個網路）。
 
