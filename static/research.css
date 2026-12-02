@@ -265,3 +265,7 @@ button.danger { background: var(--panel); color: var(--danger); border: 1px soli
 .obs-inputs { width: 100%; border-collapse: collapse; font-size: 13px; margin: 4px 0 10px; }
 .obs-inputs th, .obs-inputs td { border-bottom: 1px solid #e3e8e8; padding: 6px 6px; text-align: left; vertical-align: top; }
 .obs-inputs td.num { text-align: right; white-space: nowrap; }
+
+/* W11-A: long unbroken text (URLs, IDs) wraps instead of being cut off at the panel edge */
+#reportSection li, #reportSection dd, #reportSection .hint, #reportSection p,
+#drawerBody dd, #drawerBody p, #drawerBody li, .report-card .meta, .report-card .hint { overflow-wrap: anywhere; }
