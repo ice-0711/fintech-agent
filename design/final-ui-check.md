@@ -23,7 +23,7 @@
 | 版本標示一致 | ✅ 回放頁標「Agent v2」＋紀錄日期＋prompt 版本；已發布報告標報告版本號與「Agent v1 產出」；同一張圖不混放 v1、v2 | `screenshots/S01-S06-final/README.md` 版本欄；S02、S03、S05 截圖上方說明框 |
 | 不足案例不隱藏 | ✅ CASE-15 資料不足照實顯示：停止原因、insufficient 草稿、未知事項；「核准發布」不能按 | `S05-insufficient-*` 三張 |
 | 沒有新功能分支 | ✅ 只有 `codex/W11-W12-A` 一個分支，內容都是顯示修正、錯誤提示與測試 | `git log origin/main..codex/W11-W12-A` |
-| 手機清單與下載可用 | ✅（本機）390 寬開 4 份報告各 5 次、PDF 下載 2 次（開頭 `%PDF-`）、來源抽屜可開、按鈕沒被遮住。Render 12/02 14:17 再測：報告、PDF 預覽與下載、來源抽屜都正常（13:33–14:16 曾因版本庫故障打不開，第四節）。實機：iPhone 16／Safari／4G 於 14:38–14:41 開清單、報告、來源抽屜、PDF 都正常（`ui/v12-final-checks.md` 第四節） | `ui/v12-final-read-only-click-check.json` |
+| 手機清單與下載可用 | ✅（本機）390 寬開 4 份報告各 5 次、PDF 下載 2 次（開頭 `%PDF-`）、來源抽屜可開、按鈕沒被遮住。Render 12/02 14:17 再測：報告、PDF 預覽與下載、來源抽屜都正常（13:33–14:16 曾因版本庫故障打不開，第四節）。實機：iPhone 16／Safari／4G 於 14:38–14:48 開清單、報告、來源抽屜、PDF 都正常，PDF 也存進「檔案」並重新開啟（`ui/v12-final-checks.md` 第四節） | `ui/v12-final-read-only-click-check.json` |
 | 沒有自動分析副作用 | ✅ 開頁、切換三檔 15 次、開報告 20 次、下載 PDF、開抽屜：伺服器的模型呼叫、模型 client 建立、Gemini adapter、完整財報抓取、對外連線計數全部 0；沒有任何 POST | 同上 `server_counters_delta`、`posts_or_analyze` |
 
 ## 三、桌面與手機測試
@@ -47,4 +47,4 @@ S01、S02、S03、S05 在故障期間拍（回放不受影響）；S04、S06 在
 
 ## 五、沒做的
 
-W11 範圍內沒有未完成項目。S04、S06 已重拍，手機實機已補做（下載存檔只截到 Safari 開啟畫面，見 `ui/v12-final-checks.md` 第四節第 6 項）。本分支的顯示修正要組長合併部署後才會出現在 Render。
+W11 範圍內沒有未完成項目。S04、S06 已重拍，手機實機已補做，8 項全過（`ui/v12-final-checks.md` 第四節）。本分支的顯示修正要組長合併部署後才會出現在 Render。
