@@ -172,16 +172,21 @@
       return;
     }
     if (!published) return;
+    // The fixture rows still render when the report store is down; say that the real reports are missing for now,
+    // so the list never reads as if they were withdrawn (W12-A, Render 12/02).
+    const storeNote = published.store_error ? `<div class="empty error-box" style="margin-bottom:10px">已發布的 LIVE 報告暫時讀不到：報告版本庫連線失敗，報告沒有被撤下。下面只剩測試資料（FIXTURE）。
+        <div class="hint" style="margin:6px 0 0">${esc(published.store_error)}</div>
+        <div class="actions" style="justify-content:center;margin-top:8px"><button type="button" class="ghost" data-retry="published">重新讀取</button></div></div>` : "";
     const favs = Favorites.read();
     let rows = published.reports.slice();
     if ($("#onlyFav").checked) rows = rows.filter(r => favs.includes(r.ticker));
     const dir = $("#sortOrder").value === "asc" ? 1 : -1;
     rows.sort((a, b) => dir * (Date.parse(a.published_at || 0) - Date.parse(b.published_at || 0)));
     if (!rows.length) {
-      box.innerHTML = `<div class="empty">${$("#onlyFav").checked ? "收藏中的股票還沒有已發布研究。" : "目前沒有已發布研究。"}</div>`;
+      box.innerHTML = storeNote + `<div class="empty">${$("#onlyFav").checked ? "收藏中的股票還沒有已發布研究。" : "目前沒有已發布研究。"}</div>`;
       return;
     }
-    box.innerHTML = rows.map(r => {
+    box.innerHTML = storeNote + rows.map(r => {
       const outcome = OUTCOME_TEXT[r.research_outcome];
       const dq = r.data_quality;
       return `<article class="report-card" data-report="${esc(r.report_version_id)}">

@@ -185,11 +185,20 @@ def _real_published() -> tuple[list[dict[str, Any]], str | None]:
         return [], f"報告版本庫讀取失敗：{str(exc)[:160]}"
 
 
+STORE_DOWN = ("報告版本庫暫時連不上，已發布的報告與 PDF 暫時讀不到；報告沒有被撤下，請稍後再試。"
+              "（這個錯誤不會讓網站改用其他資料，也不會啟動研究。）")
+
+
+class StoreUnavailable(RuntimeError):
+    """The report store (database or Storage) cannot be reached: answer 503 with a message, never a bare 500 or a
+    404 that would read as 'this report does not exist' (W12-A, Render 12/02)."""
+
+
 def _real_version(rv_id: str) -> dict[str, Any] | None:
     """A published version. Published versions are write-once, so the store's 60 s published list (one query)
     answers first; only an id not in it costs a database read (W08-A: on Render each read is a new TLS
     connection to Supabase, about 1 s)."""
-    real, _ = _real_published()
+    real, store_error = _real_published()
     for v in real:
         if v["report_version_id"] == rv_id:
             return v
@@ -197,7 +206,15 @@ def _real_version(rv_id: str) -> dict[str, Any] | None:
         v = _reports().get(rv_id)
     except KeyError:
         return None
+    except Exception as exc:  # noqa: BLE001 - store down: say so instead of a 500
+        raise StoreUnavailable(store_error or str(exc)[:160]) from exc
     return v if v["status"] == "published" else None
+
+
+@bp.errorhandler(StoreUnavailable)
+def _store_unavailable(exc: StoreUnavailable):
+    return jsonify({"ok": False, "error": "report_store_unavailable", "message": STORE_DOWN,
+                    "detail": str(exc)[:200]}), 503
 
 
 # W08-A: published PDFs are write-once and hash-checked, so a few can be kept in memory. Repeated preview /
@@ -306,6 +323,8 @@ def _pdf_response(rv_id: str, disposition: str):
         data = _published_pdf(v)
     except (KeyError, PublicationError, OSError) as exc:
         return jsonify({"ok": False, "error": "pdf_unavailable", "message": str(exc)[:200]}), 404
+    except Exception as exc:  # noqa: BLE001 - Storage unreachable: a 503 with a message, not a bare 500
+        raise StoreUnavailable(str(exc)[:160]) from exc
     name = f"{v['report']['ticker']}-v{v['version_no']}-{rv_id}.pdf"
     return Response(data, mimetype="application/pdf",
                     headers={**headers, "Content-Disposition": f'{disposition}; filename="{name}"'})
@@ -415,9 +434,12 @@ def _allowed_evidence(fixture: dict[str, Any]) -> set[str]:
 @bp.get("/api/ui/evidence/<ev_id>")
 def evidence_detail(ev_id: str):
     fixture = load_fixture()
-    if ev_id not in _allowed_evidence(fixture):
-        return jsonify({"ok": False, "error": "not_referenced", "message": "只開放已發布報告或比較面板引用的來源"}), 404
     rv_id = request.args.get("report")
+    if ev_id not in _allowed_evidence(fixture):
+        store_error = _real_published()[1]
+        if store_error and rv_id and "fixture" not in rv_id:  # cannot tell, the published list is unreachable
+            raise StoreUnavailable(store_error)
+        return jsonify({"ok": False, "error": "not_referenced", "message": "只開放已發布報告或比較面板引用的來源"}), 404
     real = _real_version(rv_id) if rv_id else None
     frozen = next((x for x in ((real or {}).get("report", {}).get("data") or {}).get("sources") or []
                    if x.get("id") == ev_id), None)
