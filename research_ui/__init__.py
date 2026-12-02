@@ -312,6 +312,8 @@ OBSERVATION_KEYS = ("macro_observations", "fundamental_observations", "valuation
 
 
 def _pdf_response(rv_id: str, disposition: str):
+    if "fixture" in rv_id:  # FIXTURE rows never have a PDF; no store lookup needed (also while the store is down)
+        return jsonify({"ok": False, "error": "not_found"}), 404
     v = _real_version(rv_id)
     if v is None or not v.get("storage_key"):
         return jsonify({"ok": False, "error": "not_found"}), 404

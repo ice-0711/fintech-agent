@@ -51,3 +51,8 @@ def test_page_shows_the_store_error_above_the_list():
 
     js = (Path(__file__).resolve().parents[1] / "static" / "research.js").read_text(encoding="utf-8")
     assert "published.store_error ?" in js and "報告沒有被撤下" in js
+
+
+def test_fixture_pdf_stays_404_while_the_store_is_down(ui):
+    assert ui.get("/api/ui/reports/rv-fixture-2454-0002.pdf").status_code == 404
+    assert ui.get("/api/ui/reports/rv-fixture-2454-0002/download").status_code == 404
