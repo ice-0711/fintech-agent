@@ -3,7 +3,7 @@
 - 擷取：2026-12-02 13:36–13:38（台北），Render https://fintech-agent-di0z.onrender.com/research
 - 方式：Claude 桌面 App 內建瀏覽器實際開啟，html2canvas 1.4.1 擷取（scale 2），沒有修圖；390 寬為內建瀏覽器手機尺寸
 - 擷取當下 Render 跑的是 main f6ce6b5 之前已部署的版本（本分支的修正還沒合併部署）
-- **S04、S06 是 11/18 的 Render 截圖**（檔名帶 `-from-1118`）：12/02 13:33 起報告版本庫（Supabase）連不上，LIVE 報告與 PDF 在 Render 上打不開（見 `design/final-web-pdf-acceptance.md` 第三節）。組長恢復後要重拍這 4 張；在那之前請用這 4 張 11/18 的版本。
+- **S04、S06 是 11/18 的 Render 截圖**（檔名帶 `-from-1118`）：拍 S01–S05 時（13:36–13:38）報告版本庫（Supabase）連不上，LIVE 報告打不開（見 `design/final-web-pdf-acceptance.md` 第三節）；14:16 已恢復，這 4 張待重拍，在那之前請用 11/18 的版本。
 
 給 E 用的時候，依 AGENTS.md 第五節：REPLAY 圖旁放短標籤「重播畫面」；LIVE 圖不用加標籤；檔名、版本、網址放備註欄或附錄。
 
