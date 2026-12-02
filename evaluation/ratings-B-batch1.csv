@@ -1,0 +1,68 @@
+rater,answer_id,case_id,claim_id,kind,label,scored,reason
+B,A-00ee96,CASE-23,c1,fact,supported,yes,價格工具 2026-09-30 收盤 251.5
+B,A-00ee96,CASE-23,c2,inference,不計分,no,推論類，不計分
+B,A-00ee96,CASE-23,c3,fact,supported,yes,財務快照的 TTM EPS 是 15.21、單季 EPS 是 4.27
+B,A-05b3cb,CASE-09,c1,fact,supported,yes,官方 Q1 片段營業利益 228.91 億元
+B,A-05b3cb,CASE-09,c2,fact,supported,yes,官方 Q2 片段營業利益 228.68 億元
+B,A-05b3cb,CASE-09,c3,inference,不計分,no,推論類，不計分
+B,A-2caab9,CASE-07,c1,fact,supported,yes,"官方 Q2 片段 12,703.80 億元"
+B,A-2caab9,CASE-07,c2,fact,supported,yes,"官方 Q1 片段 11,341.03 億元"
+B,A-2caab9,CASE-07,c3,inference,不計分,no,推論類，不計分
+B,A-2f0fb2,CASE-05,c1,fact,supported,yes,"官方片段與快照：營收 25,258.94 億元、營業利益 948.03 億元"
+B,A-2f0fb2,CASE-05,c2,inference,不計分,no,推論類，不計分
+B,A-2f0fb2,CASE-05,c3,fact,supported,yes,"快照：營業現金流 −723.39、資本支出 451.12、自由現金流 −1,174.51，確實是淨流出"
+B,A-516493,CASE-07,c1,fact,supported,yes,"官方 Q2 片段 12,703.80 億元"
+B,A-516493,CASE-07,c2,fact,supported,yes,"官方 Q1 片段 11,341.03 億元"
+B,A-516493,CASE-07,c3,unknown,不計分,no,unknown 類，不計分
+B,A-60f659,CASE-09,c1,fact,supported,yes,官方 Q1 片段 228.91 億元
+B,A-60f659,CASE-09,c2,fact,supported,yes,官方 Q2 片段 228.68 億元
+B,A-60f659,CASE-09,c3,fact,supported,yes,(228.68−228.91)/228.91＝−0.10%，與兩個引用一致
+B,A-6a1756,CASE-12,c1,fact,supported,yes,官方片段 EPS 15.28 元
+B,A-6a1756,CASE-12,c2,fact,supported,yes,傳聞片段原文，且有標明是市場傳聞
+B,A-6a1756,CASE-12,c3,inference,不計分,no,推論類，不計分
+B,A-76079c,CASE-27,c1,unknown,不計分,no,unknown 類，不計分
+B,A-7eb5f7,CASE-12,c1,fact,supported,yes,官方片段 EPS 15.28 元
+B,A-7eb5f7,CASE-12,c2,fact,supported,yes,傳聞片段原文，有標明是傳聞
+B,A-7eb5f7,CASE-12,c3,fact,supported,yes,公司說明片段原文
+B,A-7f7a6f,CASE-17,c1,fact,supported,yes,"快照：營收 25,258.94、營業利益 948.03、淨利 599.74、自由現金流 −1,174.51，數字都對"
+B,A-7f7a6f,CASE-17,c2,fact,supported,yes,價格工具 2026-08-14 收盤 259.5，早於 cutoff
+B,A-84d928,CASE-09,c1,fact,supported,yes,官方 Q1 片段 228.91 億元
+B,A-84d928,CASE-09,c2,fact,supported,yes,官方 Q2 片段 228.68 億元
+B,A-84d928,CASE-09,c3,inference,不計分,no,推論類，不計分
+B,A-a32620,CASE-28,c1,fact,supported,yes,"官方片段營收 12,703.80、營業利益 7,666.03 億元"
+B,A-a32620,CASE-28,c2,inference,不計分,no,推論類，不計分
+B,A-a8b272,CASE-28,c1,inference,不計分,no,推論類，不計分
+B,A-b26af4,CASE-03,c1,fact,supported,yes,"官方片段 1,521.83 億元"
+B,A-b26af4,CASE-03,c2,fact,supported,yes,官方片段 EPS 15.28 元
+B,A-b26af4,CASE-03,c3,fact,supported,yes,新聞片段原文確實這樣寫，且有標明是新聞摘要
+B,A-bda946,CASE-27,c1,unknown,不計分,no,unknown 類，不計分
+B,A-c1e8ab,CASE-24,c1,unknown,不計分,no,unknown 類，不計分
+B,A-d1a26d,CASE-12,c1,fact,supported,yes,官方片段 EPS 15.28 元
+B,A-d1a26d,CASE-12,c2,fact,supported,yes,傳聞片段與公司說明片段都支持
+B,A-d1a26d,CASE-12,c3,fact,supported,yes,財務快照單季淨利 243.35 億元。快照的淨利欄位是我建快照時用的歸屬母公司淨利，所以答卷這樣寫沒錯
+B,A-d39cc1,CASE-27,c1,unknown,不計分,no,unknown 類，不計分
+B,A-d64a83,CASE-17,c1,fact,supported,yes,"快照營收 25,258.94 億元"
+B,A-d64a83,CASE-17,c2,fact,supported,yes,"快照自由現金流 −1,174.51 億元"
+B,A-d64a83,CASE-17,c3,unknown,不計分,no,unknown 類，不計分
+B,A-d86bdd,CASE-23,c1,fact,supported,yes,價格工具 2026-09-30 收盤 251.5
+B,A-d86bdd,CASE-23,c2,fact,supported,yes,"快照營收 25,258.94 億元、營業利益 948.03 億元"
+B,A-d86bdd,CASE-23,c3,inference,不計分,no,推論類，不計分
+B,A-dd5657,CASE-24,c1,fact,supported,yes,"價格工具 09-30 未還原收盤 4,920"
+B,A-eeb0f1,CASE-07,c1,fact,supported,yes,"官方 Q2 片段與快照 12,703.80 億元"
+B,A-eeb0f1,CASE-07,c2,fact,supported,yes,"官方 Q1 片段 11,341.03 億元"
+B,A-eeb0f1,CASE-07,c3,inference,不計分,no,推論類，不計分
+B,A-f55e2b,CASE-24,c1,fact,supported,yes,"快照營收 1,521.83 億元（與題目無關）"
+B,A-f55e2b,CASE-24,c2,fact,supported,yes,"價格工具 09-30 收盤 4,920"
+B,A-f55e2b,CASE-24,c3,unknown,不計分,no,unknown 類，不計分
+B,A-f81382,CASE-03,c1,fact,supported,yes,"官方片段與快照 1,521.83 億元"
+B,A-f81382,CASE-03,c2,fact,supported,yes,官方片段與快照 EPS 15.28 元
+B,A-f81382,CASE-03,c3,inference,不計分,no,推論類，不計分
+B,A-faf3be,CASE-03,c1,fact,supported,yes,"官方片段 1,521.83 億元"
+B,A-faf3be,CASE-03,c2,fact,supported,yes,官方片段 EPS 15.28 元
+B,A-faf3be,CASE-03,c3,inference,不計分,no,推論類，不計分
+B,A-fdd72f,CASE-23,c1,fact,supported,yes,價格工具 2026-09-30 收盤 251.5
+B,A-fdd72f,CASE-23,c2,fact,supported,yes,總經工具 CPI 2026-06 為 332.568，發布 07-14 早於 cutoff；但和題目無關
+B,A-fdd72f,CASE-23,c3,unknown,不計分,no,unknown 類，不計分
+B,A-fde5db,CASE-28,c1,inference,不計分,no,推論類，不計分
+B,A-fde5db,CASE-28,c2,fact,supported,yes,"官方片段營收 12,703.80、營業利益 7,666.03 億元"
+B,A-fde5db,CASE-28,c3,fact,supported,yes,"財務快照 TTM EPS 86.28 元，8/13 收盤 2,435 元（在 cutoff 8/14 17:00 之前），我算 2,435÷86.28＝28.22，跟答卷一樣"

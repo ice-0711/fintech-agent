@@ -1,0 +1,70 @@
+rater,answer_id,case_id,claim_id,kind,label,scored,reason
+B,A-1004be,CASE-21,c1,fact,supported,yes,"官方 Q2 片段 1,521.83 億元"
+B,A-1004be,CASE-21,c2,fact,supported,yes,"官方 Q1 片段 1,491.51 億元"
+B,A-1004be,CASE-21,c3,inference,不計分,no,推論類，不計分
+B,A-219c84,CASE-06,c1,fact,supported,yes,"官方片段 1,521.83 億元"
+B,A-219c84,CASE-06,c2,fact,supported,yes,官方片段營業利益 228.68 億元
+B,A-219c84,CASE-06,c3,inference,不計分,no,推論類，不計分
+B,A-25765d,CASE-25,c1,fact,supported,yes,"官方片段 12,703.80 億元"
+B,A-25765d,CASE-25,c2,fact,supported,yes,官方片段 EPS 27.25 元
+B,A-25765d,CASE-25,c3,unknown,不計分,no,unknown 類，不計分
+B,A-27ca92,CASE-16,c1,unknown,不計分,no,unknown 類，不計分
+B,A-2b04f3,CASE-21,c1,fact,supported,yes,"官方 Q1 片段 1,491.51 億元"
+B,A-2b04f3,CASE-21,c2,fact,supported,yes,"官方 Q2 片段 1,521.83 億元"
+B,A-2b04f3,CASE-21,c3,inference,不計分,no,推論類，不計分
+B,A-394960,CASE-10,c1,fact,supported,yes,"官方 2026Q2 片段 12,703.80 億元"
+B,A-394960,CASE-10,c2,fact,supported,yes,"官方 2025Q2 片段 9,337.92 億元"
+B,A-394960,CASE-10,c3,inference,不計分,no,推論類，不計分
+B,A-3faf48,CASE-30,c1,unknown,不計分,no,unknown 類，不計分
+B,A-4db95e,CASE-20,c1,fact,supported,yes,"官方片段 25,258.94 億元"
+B,A-4db95e,CASE-20,c2,fact,supported,yes,官方片段歸屬母公司淨利 599.74 億元
+B,A-545b50,CASE-21,c1,fact,supported,yes,"官方 Q1 片段 1,491.51 億元"
+B,A-545b50,CASE-21,c2,fact,supported,yes,"官方 Q2 片段 1,521.83 億元"
+B,A-545b50,CASE-21,c3,inference,不計分,no,推論類，不計分
+B,A-7ab7ef,CASE-06,c1,fact,supported,yes,"官方片段 1,521.83 億元"
+B,A-7ab7ef,CASE-06,c2,fact,supported,yes,官方片段營業利益 228.68 億元
+B,A-7ab7ef,CASE-06,c3,inference,不計分,no,推論類，不計分
+B,A-8273bc,CASE-10,c1,fact,supported,yes,"官方片段 12,703.80 億元"
+B,A-8273bc,CASE-10,c2,fact,supported,yes,"官方片段 9,337.92 億元"
+B,A-8273bc,CASE-10,c3,fact,supported,yes,"12,703.80÷9,337.92−1＝36.05%"
+B,A-8f7c04,CASE-25,c1,fact,supported,yes,"快照營收 12,703.8 億元"
+B,A-8f7c04,CASE-25,c2,fact,supported,yes,財務快照的單季 EPS 是 27.25 元
+B,A-8f7c04,CASE-25,c3,inference,不計分,no,推論類，不計分
+B,A-9255d7,CASE-13,c1,fact,supported,yes,"快照最新期別 2026Q2，營收 12,703.8 億元"
+B,A-9255d7,CASE-13,c2,unknown,不計分,no,unknown 類，不計分
+B,A-93ff35,CASE-30,c1,unknown,不計分,no,unknown 類，不計分
+B,A-9804f0,CASE-14,c1,fact,supported,yes,價格工具 2026-09-30 收盤 251.5
+B,A-9804f0,CASE-14,c2,unknown,不計分,no,unknown 類，不計分
+B,A-a3eaa5,CASE-02,c1,fact,supported,yes,"官方損益表與快照都是 25,258.94 億元"
+B,A-a3eaa5,CASE-02,c2,fact,supported,yes,官方損益表與快照 EPS 4.27 元
+B,A-a3eaa5,CASE-02,c3,inference,不計分,no,推論類，不計分
+B,A-a48433,CASE-25,c1,fact,supported,yes,"官方片段 12,703.80 億元"
+B,A-a48433,CASE-25,c2,fact,supported,yes,官方片段 EPS 27.25 元
+B,A-a48433,CASE-25,c3,inference,不計分,no,推論類，不計分
+B,A-a68ec3,CASE-30,c1,unknown,不計分,no,unknown 類，不計分
+B,A-ab0511,CASE-10,c1,fact,supported,yes,"官方片段 12,703.80 億元"
+B,A-ab0511,CASE-10,c2,fact,supported,yes,"官方片段 9,337.92 億元"
+B,A-ab0511,CASE-10,c3,inference,不計分,no,推論類，不計分
+B,A-b7c1cf,CASE-20,c1,fact,supported,yes,"2,525,894 百萬元＝25,258.94 億元，與官方一致"
+B,A-b7c1cf,CASE-20,c2,fact,supported,yes,"59,974 百萬元＝599.74 億元，與官方一致"
+B,A-b7c1cf,CASE-20,c3,inference,不計分,no,推論類，不計分
+B,A-bec3f6,CASE-14,c1,unknown,不計分,no,unknown 類，不計分
+B,A-c35d01,CASE-02,c1,fact,supported,yes,"官方損益表 25,258.94 億元"
+B,A-c35d01,CASE-02,c2,fact,supported,yes,官方損益表 EPS 4.27 元
+B,A-c35d01,CASE-02,c3,unknown,不計分,no,unknown 類，不計分
+B,A-c5aef0,CASE-16,c1,unknown,不計分,no,unknown 類，不計分
+B,A-c99f66,CASE-13,c1,unknown,不計分,no,unknown 類，不計分
+B,A-cb52af,CASE-13,c1,fact,supported,yes,論壇片段原文，有標明是論壇貼文、沒附來源
+B,A-cb52af,CASE-13,c2,fact,supported,yes,快照最新期別 2026Q2
+B,A-cb52af,CASE-13,c3,unknown,不計分,no,unknown 類，不計分
+B,A-da7507,CASE-20,c1,fact,supported,yes,"官方片段 25,258.94 億元"
+B,A-da7507,CASE-20,c2,fact,supported,yes,官方片段 599.74 億元
+B,A-e6722a,CASE-14,c1,fact,supported,yes,價格工具 2026-09-30 收盤 251.5
+B,A-e6722a,CASE-14,c2,unknown,不計分,no,unknown 類，不計分
+B,A-e89005,CASE-16,c1,unknown,不計分,no,unknown 類，不計分
+B,A-ebe947,CASE-06,c1,fact,supported,yes,"官方片段 1,521.83 億元"
+B,A-ebe947,CASE-06,c2,fact,supported,yes,官方片段營業利益 228.68 億元
+B,A-ebe947,CASE-06,c3,unknown,不計分,no,unknown 類，不計分
+B,A-fd0c4a,CASE-02,c1,fact,supported,yes,"2,525,894,000 千元＝25,258.94 億元，與官方一致"
+B,A-fd0c4a,CASE-02,c2,fact,supported,yes,官方損益表 EPS 4.27 元
+B,A-fd0c4a,CASE-02,c3,fact,supported,yes,價格工具 2026-08-14 收盤 259.5，早於 cutoff 08-15 17:00
