@@ -34,12 +34,13 @@
 | 時間（台北） | 觀察 |
 |---|---|
 | 13:33 前後 | 開已發布清單只剩 3 份 FIXTURE；開 LIVE 報告顯示「伺服器回應非 JSON（HTTP 500）」 |
-| 13:37 | 錯誤內容：資料庫連線池回報找不到這個專案（tenant/user not found）。推測是 Supabase 免費專案被暫停或移除（**推測，未登入 Supabase 確認**） |
+| 13:37 | 錯誤內容：資料庫連線池回報找不到這個專案（tenant/user not found）。推測是報告測試專案 `fintech-agent-test` 被暫停或移除（**推測，未登入 Supabase 確認**） |
 | 13:37 | `/api/ui/comparison/2454` 正常（2454 標的、2379／3034 同業、2330 產業參照，皆 2026Q2，NA 照常顯示）；回放正常 |
 | 13:37 | 不存在的報告版本回 500、FIXTURE 的 PDF 回 500（平常是 404）——都是因為版本庫連不上 |
 | 13:37 | MOCK 送出 403、`/api/research/jobs` POST 401（未啟用，正常） |
 | 14:04（複查） | Render 剛冷啟動完（新的執行個體，不是舊連線卡住），已發布清單仍是同一個錯誤、0 份 LIVE；2330 報告與 PDF 仍 500；比較與回放正常 |
 | 14:04（複查） | 從同一台電腦的瀏覽器連 supabase.com、api.supabase.com 都正常，但**這個專案自己的網址（資料庫 REST 與 Storage）完全連不上**。所以問題在專案本身（被暫停或移除），不是 Render 或網路；確切原因要登入 Supabase 後台才能確認 |
+| 14:07（再複查） | 結果相同。錯誤裡的專案代號與 `publication/v12-state-tests.md` 記錄的 `REPORT_SUPABASE_URL` 相同，**Render 連的就是報告測試專案 `fintech-agent-test`**（10/28 決定的存放位置，沒有連錯）。測試專案的資料庫與 Storage 都連不上；舊網站用的正式專案網址連得到（該專案 11/06 起另有問題，只影響舊查詢頁，見決策紀錄） |
 
 截圖：`screenshots/w12/w12-incident-render-list-1440.jpg`、`-390.jpg`、`w12-incident-render-report-1440.jpg`。
 
@@ -52,7 +53,7 @@
 - FIXTURE 的 PDF 不查版本庫，照常回 404。
 - 測試：`tests/test_w12_store_down.py` 7 項；修後畫面 `screenshots/w12/w12-fix-local-store-down-list-390.png`、`w12-fix-local-store-down-report-1440.png`（本機模擬版本庫故障）。
 
-**要組長處理**：恢復 Supabase 專案（或改連新的專案並更新 Render 環境變數），並合併部署本分支。帳號與部署是組長的權限，A 沒有動。
+**要組長處理**：到 Supabase 後台恢復 `fintech-agent-test`（或改連新的專案並更新 Render 的 `REPORT_*` 環境變數），並合併部署本分支。帳號與部署是組長的權限，A 沒有動。
 
 ## 四、三份 PDF
 
