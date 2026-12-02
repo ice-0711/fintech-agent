@@ -38,6 +38,8 @@
 | 13:37 | `/api/ui/comparison/2454` 正常（2454 標的、2379／3034 同業、2330 產業參照，皆 2026Q2，NA 照常顯示）；回放正常 |
 | 13:37 | 不存在的報告版本回 500、FIXTURE 的 PDF 回 500（平常是 404）——都是因為版本庫連不上 |
 | 13:37 | MOCK 送出 403、`/api/research/jobs` POST 401（未啟用，正常） |
+| 14:04（複查） | Render 剛冷啟動完（新的執行個體，不是舊連線卡住），已發布清單仍是同一個錯誤、0 份 LIVE；2330 報告與 PDF 仍 500；比較與回放正常 |
+| 14:04（複查） | 從同一台電腦的瀏覽器連 supabase.com、api.supabase.com 都正常，但**這個專案自己的網址（資料庫 REST 與 Storage）完全連不上**。所以問題在專案本身（被暫停或移除），不是 Render 或網路；確切原因要登入 Supabase 後台才能確認 |
 
 截圖：`screenshots/w12/w12-incident-render-list-1440.jpg`、`-390.jpg`、`w12-incident-render-report-1440.jpg`。
 
