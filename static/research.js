@@ -40,6 +40,8 @@
     return v.gap !== null && v.gap !== undefined ? `${v.label}（差距 ${pct(v.gap)}）` : `${v.label}${v.reason ? `：${v.reason}` : ""}`;
   }
   const PDF_TEXT = { not_available: "線上 PDF 尚未提供", published: "可預覽／下載", pdf_failed: "PDF 產製失敗" };
+  // A FIXTURE row is test data for the interface: say so in words, not only with a badge (W10 CR, W11-A).
+  const FIXTURE_NOTE = "測試資料（FIXTURE）：用來測介面，不是 Agent 的研究結果，也沒有 PDF。";
   function labelBadge(r) {
     if (r.synthetic_fixture) return badge("FIXTURE", "b-fixture");
     return r.run_label === "MOCK" ? badge("MOCK 測試報告", "b-fixture") : badge("LIVE", "b-run");
@@ -170,16 +172,21 @@
       return;
     }
     if (!published) return;
+    // The fixture rows still render when the report store is down; say that the real reports are missing for now,
+    // so the list never reads as if they were withdrawn (W12-A, Render 12/02).
+    const storeNote = published.store_error ? `<div class="empty error-box" style="margin-bottom:10px">已發布的 LIVE 報告暫時讀不到：報告版本庫連線失敗，報告沒有被撤下。下面只剩測試資料（FIXTURE）。
+        <div class="hint" style="margin:6px 0 0">${esc(published.store_error)}</div>
+        <div class="actions" style="justify-content:center;margin-top:8px"><button type="button" class="ghost" data-retry="published">重新讀取</button></div></div>` : "";
     const favs = Favorites.read();
     let rows = published.reports.slice();
     if ($("#onlyFav").checked) rows = rows.filter(r => favs.includes(r.ticker));
     const dir = $("#sortOrder").value === "asc" ? 1 : -1;
     rows.sort((a, b) => dir * (Date.parse(a.published_at || 0) - Date.parse(b.published_at || 0)));
     if (!rows.length) {
-      box.innerHTML = `<div class="empty">${$("#onlyFav").checked ? "收藏中的股票還沒有已發布研究。" : "目前沒有已發布研究。"}</div>`;
+      box.innerHTML = storeNote + `<div class="empty">${$("#onlyFav").checked ? "收藏中的股票還沒有已發布研究。" : "目前沒有已發布研究。"}</div>`;
       return;
     }
-    box.innerHTML = rows.map(r => {
+    box.innerHTML = storeNote + rows.map(r => {
       const outcome = OUTCOME_TEXT[r.research_outcome];
       const dq = r.data_quality;
       return `<article class="report-card" data-report="${esc(r.report_version_id)}">
@@ -202,6 +209,7 @@
           ${r.snapshot_stale ? badge("快照過期", "b-warn") : ""}
         </div>
         ${dq && dq.level !== "low" && dq.reasons && dq.reasons.length ? `<div class="hint" style="margin:0">${esc(dq.reasons.join("；"))}</div>` : ""}
+        ${r.synthetic_fixture ? `<div class="hint fixture-note" style="margin:0">${FIXTURE_NOTE}</div>` : ""}
         <div class="actions"><button type="button" class="ghost" data-open-report="${esc(r.report_version_id)}">開啟報告</button>${pdfLinks(r)}</div>
       </article>`;
     }).join("");
@@ -602,6 +610,7 @@
       </div>
       ${r.is_latest === false ? `<div class="hint warn-line">這是舊版（第 ${esc(r.version_no)} 版），已有第 ${esc(r.latest_version_no)} 版。舊版照規則保留供追溯，閱讀請以新版為準。
         <button type="button" class="ghost" data-open-report="${esc(r.latest_version_id)}">開啟第 ${esc(r.latest_version_no)} 版</button></div>` : ""}
+      ${r.synthetic_fixture ? `<div class="hint warn-line fixture-note">${FIXTURE_NOTE}</div>` : ""}
       <p class="hint">${esc(r.question)}</p>
       <dl class="kv">
         <dt>版本</dt><dd class="mono">${esc(r.report_version_id)}${r.version_no ? `（第 ${esc(r.version_no)} 版${r.is_latest ? "，最新" : ""}）` : ""}</dd>
@@ -847,7 +856,7 @@
           <dt>算法</dt><dd>${esc(e.hash_algorithm)}</dd>
         </dl>
         <p class="footnote">${isSnap ? "這是財報快照工具（get_financial_snapshot）在資料截止時的結果，凍結在核准報告裡；TTM 等數字由工具計算，不在公告原文中。"
-          : "片段取自不可變快照（read_evidence），不是即時網頁；原始來源連結目前是 MOPS 查詢頁，需 B 補精確連結。"}</p>`;
+          : "片段取自不可變快照（read_evidence），不是即時網頁。原始網址可能已移動或失效，內容一律以這裡保存的段落與 hash 為準；MOPS 連結多為查詢頁，不是單一公告的固定網址。"}</p>`;
     } catch (err) {
       const msg = err.body && err.body.error === "no_data" ? "快照中沒有這個來源片段 → 「無來源」。引用它的主張不能當作事實。"
         : err.body && err.body.error === "not_referenced" ? "這個 ID 不是已發布報告或比較面板引用的來源（例如搜尋結果的 source_id），所以不開放。"
