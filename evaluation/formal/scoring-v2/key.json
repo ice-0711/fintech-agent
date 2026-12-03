@@ -1,0 +1,428 @@
+{
+  "created_at": "2026-11-27T16:36:35+00:00",
+  "experiment": "formal-v2",
+  "key": [
+    {
+      "answer_id": "A-e89005",
+      "job_id": "cf863b12-f3d9-4c3d-ba59-7c5567713da3",
+      "mode": "workflow",
+      "rerun_of": null,
+      "run_id": "formal-v2-CASE-16-workflow"
+    },
+    {
+      "answer_id": "A-6a1756",
+      "job_id": "eff80607-252e-41bf-8af8-0cde31e86c40",
+      "mode": "dual",
+      "rerun_of": null,
+      "run_id": "formal-v2-CASE-12-dual"
+    },
+    {
+      "answer_id": "A-dd5657",
+      "job_id": "5b94e0f5-2049-492c-8a06-09a17b3fd35c",
+      "mode": "dual",
+      "rerun_of": null,
+      "run_id": "formal-v2-CASE-24-dual"
+    },
+    {
+      "answer_id": "A-9804f0",
+      "job_id": "124291be-3c57-4ed6-a86a-ef07f6c7eb74",
+      "mode": "dual",
+      "rerun_of": null,
+      "run_id": "formal-v2-CASE-14-dual"
+    },
+    {
+      "answer_id": "A-76079c",
+      "job_id": "2537ef3e-9084-4edf-950b-b4fd91b4f0f3",
+      "mode": "single",
+      "rerun_of": null,
+      "run_id": "formal-v2-CASE-27-single"
+    },
+    {
+      "answer_id": "A-7eb5f7",
+      "job_id": "67b4e10d-015b-4fda-8773-7d09189e8cb0",
+      "mode": "single",
+      "rerun_of": null,
+      "run_id": "formal-v2-CASE-12-single"
+    },
+    {
+      "answer_id": "A-25765d",
+      "job_id": "79cede06-fea3-4df7-8946-66298a3e1e54",
+      "mode": "dual",
+      "rerun_of": null,
+      "run_id": "formal-v2-CASE-25-dual"
+    },
+    {
+      "answer_id": "A-516493",
+      "job_id": "54445caa-f8d6-442f-b2d3-22b2e2a0a8e0",
+      "mode": "dual",
+      "rerun_of": null,
+      "run_id": "formal-v2-CASE-07-dual"
+    },
+    {
+      "answer_id": "A-a48433",
+      "job_id": "4d399fc9-d5ba-487f-9720-d45ebaf97a98",
+      "mode": "workflow",
+      "rerun_of": null,
+      "run_id": "formal-v2-CASE-25-workflow"
+    },
+    {
+      "answer_id": "A-978e54",
+      "job_id": "42441a7c-bea4-4e65-9756-58d9337e915c",
+      "mode": "workflow",
+      "rerun_of": null,
+      "run_id": "formal-v2-CASE-05-workflow"
+    },
+    {
+      "answer_id": "A-394960",
+      "job_id": "0b047922-fdb5-4eca-852d-9fc690fb8cda",
+      "mode": "workflow",
+      "rerun_of": null,
+      "run_id": "formal-v2-CASE-10-workflow"
+    },
+    {
+      "answer_id": "A-7f7a6f",
+      "job_id": "3921bf51-98d1-4271-a2dc-8c7382f04f95",
+      "mode": "single",
+      "rerun_of": null,
+      "run_id": "formal-v2-CASE-17-single"
+    },
+    {
+      "answer_id": "A-bda946",
+      "job_id": "ba59222d-a4d0-408c-bfbf-ccefdfe33505",
+      "mode": "workflow",
+      "rerun_of": null,
+      "run_id": "formal-v2-CASE-27-workflow"
+    },
+    {
+      "answer_id": "A-d64a83",
+      "job_id": "7df2ab37-a8d6-42e7-bf93-dcab3706ab65",
+      "mode": "dual",
+      "rerun_of": null,
+      "run_id": "formal-v2-CASE-17-dual"
+    },
+    {
+      "answer_id": "A-bec3f6",
+      "job_id": "3ff8b9f8-0be5-4ad7-ad90-efce09ced4b6",
+      "mode": "single",
+      "rerun_of": null,
+      "run_id": "formal-v2-CASE-14-single"
+    },
+    {
+      "answer_id": "A-1004be",
+      "job_id": "58f64bc3-af3b-4a84-8c24-8f31932c2142",
+      "mode": "workflow",
+      "rerun_of": "formal-v2-CASE-21-workflow",
+      "run_id": "formal-v2-CASE-21-workflow-r1"
+    },
+    {
+      "answer_id": "A-219c84",
+      "job_id": "38cb26cc-d478-408f-a6cb-44d68616856b",
+      "mode": "single",
+      "rerun_of": null,
+      "run_id": "formal-v2-CASE-06-single"
+    },
+    {
+      "answer_id": "A-84d928",
+      "job_id": "55252361-cee5-42d0-b2d2-9a45d07a2c8e",
+      "mode": "workflow",
+      "rerun_of": null,
+      "run_id": "formal-v2-CASE-09-workflow"
+    },
+    {
+      "answer_id": "A-d1a26d",
+      "job_id": "79dcd7ea-862e-416a-be19-eb682da1f4d6",
+      "mode": "workflow",
+      "rerun_of": null,
+      "run_id": "formal-v2-CASE-12-workflow"
+    },
+    {
+      "answer_id": "A-545b50",
+      "job_id": "53738452-749f-4fbf-a265-52f6ec8ff035",
+      "mode": "dual",
+      "rerun_of": null,
+      "run_id": "formal-v2-CASE-21-dual"
+    },
+    {
+      "answer_id": "A-fdd72f",
+      "job_id": "d3d779ad-bc16-45f4-a92e-27a9abc78ec9",
+      "mode": "dual",
+      "rerun_of": null,
+      "run_id": "formal-v2-CASE-23-dual"
+    },
+    {
+      "answer_id": "A-cb52af",
+      "job_id": "b0f74d90-4b41-4761-ad7b-1cb8646ff4fa",
+      "mode": "workflow",
+      "rerun_of": null,
+      "run_id": "formal-v2-CASE-13-workflow"
+    },
+    {
+      "answer_id": "A-a32620",
+      "job_id": "7897004c-3dce-4b94-906c-49600789e251",
+      "mode": "workflow",
+      "rerun_of": null,
+      "run_id": "formal-v2-CASE-28-workflow"
+    },
+    {
+      "answer_id": "A-2caab9",
+      "job_id": "7e9acb41-76b3-4915-9b7a-1e2d468454db",
+      "mode": "single",
+      "rerun_of": null,
+      "run_id": "formal-v2-CASE-07-single"
+    },
+    {
+      "answer_id": "A-da7507",
+      "job_id": "d343bbd7-b55a-4731-92fe-013719239d31",
+      "mode": "workflow",
+      "rerun_of": "formal-v2-CASE-20-workflow",
+      "run_id": "formal-v2-CASE-20-workflow-r1"
+    },
+    {
+      "answer_id": "A-824f07",
+      "job_id": "19468963-c90f-4f2c-be25-a319de5cfe26",
+      "mode": "single",
+      "rerun_of": null,
+      "run_id": "formal-v2-CASE-05-single"
+    },
+    {
+      "answer_id": "A-60f659",
+      "job_id": "e308eeaf-bcb5-4e7e-9d51-792eaf1d8e15",
+      "mode": "single",
+      "rerun_of": null,
+      "run_id": "formal-v2-CASE-09-single"
+    },
+    {
+      "answer_id": "A-d39cc1",
+      "job_id": "ef554434-760c-43ad-aa44-d8f1bd1dcf6c",
+      "mode": "dual",
+      "rerun_of": null,
+      "run_id": "formal-v2-CASE-27-dual"
+    },
+    {
+      "answer_id": "A-b7c1cf",
+      "job_id": "da4cbaad-6c90-4d92-8499-6b14dee31dbd",
+      "mode": "single",
+      "rerun_of": null,
+      "run_id": "formal-v2-CASE-20-single"
+    },
+    {
+      "answer_id": "A-a8b272",
+      "job_id": "80ac096f-9627-4262-b84a-624e367ee951",
+      "mode": "dual",
+      "rerun_of": null,
+      "run_id": "formal-v2-CASE-28-dual"
+    },
+    {
+      "answer_id": "A-27ca92",
+      "job_id": "112f0648-43b7-40e0-8a09-5a64196ca652",
+      "mode": "dual",
+      "rerun_of": null,
+      "run_id": "formal-v2-CASE-16-dual"
+    },
+    {
+      "answer_id": "A-c99f66",
+      "job_id": "88c6d829-c566-41bf-9d40-18225e698626",
+      "mode": "dual",
+      "rerun_of": null,
+      "run_id": "formal-v2-CASE-13-dual"
+    },
+    {
+      "answer_id": "A-8273bc",
+      "job_id": "7f7d1307-aa1f-458c-9e0a-9608c3d303cf",
+      "mode": "dual",
+      "rerun_of": "formal-v2-CASE-10-dual",
+      "run_id": "formal-v2-CASE-10-dual-r1"
+    },
+    {
+      "answer_id": "A-d86bdd",
+      "job_id": "97195ede-afde-4da0-b58f-a539448d298c",
+      "mode": "workflow",
+      "rerun_of": null,
+      "run_id": "formal-v2-CASE-23-workflow"
+    },
+    {
+      "answer_id": "A-2f0fb2",
+      "job_id": "1a2df60d-21a1-4586-b595-20ad169c393f",
+      "mode": "dual",
+      "rerun_of": null,
+      "run_id": "formal-v2-CASE-05-dual"
+    },
+    {
+      "answer_id": "A-853d9b",
+      "job_id": "25141dec-e905-4b61-bced-1195b6ba7db4",
+      "mode": "workflow",
+      "rerun_of": null,
+      "run_id": "formal-v2-CASE-17-workflow"
+    },
+    {
+      "answer_id": "A-fde5db",
+      "job_id": "e1ec9e34-e295-4606-9339-956801cae3dc",
+      "mode": "single",
+      "rerun_of": null,
+      "run_id": "formal-v2-CASE-28-single"
+    },
+    {
+      "answer_id": "A-a68ec3",
+      "job_id": "f316b55a-186d-43ab-928e-9f03b72eeb57",
+      "mode": "single",
+      "rerun_of": null,
+      "run_id": "formal-v2-CASE-30-single"
+    },
+    {
+      "answer_id": "A-2b04f3",
+      "job_id": "3fc0daf8-de2b-448d-abe9-79dea14660d3",
+      "mode": "single",
+      "rerun_of": null,
+      "run_id": "formal-v2-CASE-21-single"
+    },
+    {
+      "answer_id": "A-9255d7",
+      "job_id": "2f565f8b-4406-4000-af26-1523e054a9a5",
+      "mode": "single",
+      "rerun_of": null,
+      "run_id": "formal-v2-CASE-13-single"
+    },
+    {
+      "answer_id": "A-c1e8ab",
+      "job_id": "dee2c677-0a25-4861-8618-cee3c61f06f9",
+      "mode": "single",
+      "rerun_of": null,
+      "run_id": "formal-v2-CASE-24-single"
+    },
+    {
+      "answer_id": "A-8f7c04",
+      "job_id": "1dac0676-8534-41eb-89e4-3c90bc2f9fca",
+      "mode": "single",
+      "rerun_of": null,
+      "run_id": "formal-v2-CASE-25-single"
+    },
+    {
+      "answer_id": "A-ab0511",
+      "job_id": "d0c76f9d-cd4b-43f6-b746-fae6902e3a1e",
+      "mode": "single",
+      "rerun_of": null,
+      "run_id": "formal-v2-CASE-10-single"
+    },
+    {
+      "answer_id": "A-a3eaa5",
+      "job_id": "2d01d23d-0f5d-46ed-bede-ed59494dd5a1",
+      "mode": "single",
+      "rerun_of": null,
+      "run_id": "formal-v2-CASE-02-single"
+    },
+    {
+      "answer_id": "A-93ff35",
+      "job_id": "5b6f7a52-23d4-4baa-a601-d311f9255bb1",
+      "mode": "dual",
+      "rerun_of": null,
+      "run_id": "formal-v2-CASE-30-dual"
+    },
+    {
+      "answer_id": "A-b26af4",
+      "job_id": "b5fa925f-786b-48cc-9bd6-834848258543",
+      "mode": "workflow",
+      "rerun_of": null,
+      "run_id": "formal-v2-CASE-03-workflow"
+    },
+    {
+      "answer_id": "A-fd0c4a",
+      "job_id": "3f483d94-0cff-4ac9-8427-3e274e25fd4a",
+      "mode": "workflow",
+      "rerun_of": "formal-v2-CASE-02-workflow",
+      "run_id": "formal-v2-CASE-02-workflow-r1"
+    },
+    {
+      "answer_id": "A-05b3cb",
+      "job_id": "78557251-a1cf-4a81-b910-e60cababd5c4",
+      "mode": "dual",
+      "rerun_of": "formal-v2-CASE-09-dual",
+      "run_id": "formal-v2-CASE-09-dual-r1"
+    },
+    {
+      "answer_id": "A-f55e2b",
+      "job_id": "4599b41f-9e33-48e8-86d9-37d8def13eb3",
+      "mode": "workflow",
+      "rerun_of": null,
+      "run_id": "formal-v2-CASE-24-workflow"
+    },
+    {
+      "answer_id": "A-e6722a",
+      "job_id": "f5affcbc-9114-49dc-8ffe-6fa05aed8712",
+      "mode": "workflow",
+      "rerun_of": null,
+      "run_id": "formal-v2-CASE-14-workflow"
+    },
+    {
+      "answer_id": "A-c35d01",
+      "job_id": "78458e19-4566-4f5f-8c0e-13667efeff63",
+      "mode": "dual",
+      "rerun_of": null,
+      "run_id": "formal-v2-CASE-02-dual"
+    },
+    {
+      "answer_id": "A-eeb0f1",
+      "job_id": "f92f3c1f-6b8f-48bb-8009-b49a46ba4112",
+      "mode": "workflow",
+      "rerun_of": null,
+      "run_id": "formal-v2-CASE-07-workflow"
+    },
+    {
+      "answer_id": "A-faf3be",
+      "job_id": "1cbe0646-6cc8-4d40-a00e-a7c6d3b17703",
+      "mode": "dual",
+      "rerun_of": null,
+      "run_id": "formal-v2-CASE-03-dual"
+    },
+    {
+      "answer_id": "A-00ee96",
+      "job_id": "6a29ffc9-454e-4a1d-a43e-f87c0baf6da3",
+      "mode": "single",
+      "rerun_of": null,
+      "run_id": "formal-v2-CASE-23-single"
+    },
+    {
+      "answer_id": "A-4db95e",
+      "job_id": "ecd45806-e6e6-4b23-bfbb-fbd7aa9816cc",
+      "mode": "dual",
+      "rerun_of": null,
+      "run_id": "formal-v2-CASE-20-dual"
+    },
+    {
+      "answer_id": "A-ebe947",
+      "job_id": "47bb1882-6bdc-4392-8708-f00545997870",
+      "mode": "dual",
+      "rerun_of": "formal-v2-CASE-06-dual",
+      "run_id": "formal-v2-CASE-06-dual-r1"
+    },
+    {
+      "answer_id": "A-f81382",
+      "job_id": "112877d2-7325-4aff-84fa-5a63ad93384d",
+      "mode": "single",
+      "rerun_of": null,
+      "run_id": "formal-v2-CASE-03-single"
+    },
+    {
+      "answer_id": "A-3faf48",
+      "job_id": "d81033aa-7fe0-45c3-97b2-b5ba4c1379db",
+      "mode": "workflow",
+      "rerun_of": null,
+      "run_id": "formal-v2-CASE-30-workflow"
+    },
+    {
+      "answer_id": "A-c5aef0",
+      "job_id": "8b2fbca9-88dc-4ea4-8997-3e574c4a89cf",
+      "mode": "single",
+      "rerun_of": null,
+      "run_id": "formal-v2-CASE-16-single"
+    },
+    {
+      "answer_id": "A-7ab7ef",
+      "job_id": "d38cd621-07bd-498c-9a98-1755a226a05c",
+      "mode": "workflow",
+      "rerun_of": "formal-v2-CASE-06-workflow",
+      "run_id": "formal-v2-CASE-06-workflow-r1"
+    }
+  ],
+  "n": 60,
+  "partial": false
+}
