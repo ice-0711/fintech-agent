@@ -8,7 +8,7 @@
     "pending_not_frozen": 0,
     "succeeded": 4,
     "insufficient_evidence": 5,
-    "published": 2,
+    "published": 3,
     "direction_up_down": 0
   },
   "signals": [
@@ -353,8 +353,8 @@
       "researcher_prompt": "researcher-v1.2.5",
       "reviewer_prompt": "reviewer-v1.2.2",
       "commit": "b92ba15",
-      "published": false,
-      "report_version": null,
+      "published": true,
+      "report_version": "rv-7a55db06…（第 1 版）",
       "entry_date_expected": "2026-11-16",
       "d1_date_expected": "2026-11-16",
       "d5_date_expected": "2026-11-20",

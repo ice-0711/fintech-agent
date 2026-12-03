@@ -46,6 +46,8 @@ PUBLICATIONS = {
                   "source": "第 1 版：handoff/deployment-v1.md 第三節第 6 步；第 2 版：handoff/decisions-2026-10.md 第 20 節"},
     "fwd2-2330": {"published": True, "report_version": "rv-db6b0e1b…", "published_on": "2026-11-09",
                   "source": "handoff/decisions-2026-10.md 第 20 節（11/09 14:54:16 核准發布）"},
+    "fwd3-2454": {"published": True, "report_version": "rv-7a55db06…（第 1 版）", "published_on": "2026-12-02",
+                  "source": "handoff/decisions-2026-10.md 第 53 節（12/02 15:15 發布）"},
 }
 CSV_FIELDS = ("signal_id", "batch_id", "ticker", "signal_cutoff_at", "batch_status", "snapshot_sha256",
               "snapshot_verified", "snapshot_generated_at", "generated_late", "period_used", "q3_decision",

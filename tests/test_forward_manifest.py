@@ -107,13 +107,15 @@ def test_real_repo_batch_1_matches_lead_record():
     assert by["fwd1-2330"]["d20_date_expected"] == "2026-11-27"
 
 
-def test_published_reports_follow_decision_20():
-    """決策第 20 節：11/09 發布 2330 第 2 版（第 2 批快照）與 2317 第 2 版（第 1 批快照）。"""
+def test_published_reports_follow_decisions_20_and_53():
+    """決策第 20 節：11/09 發布 2330 第 2 版（第 2 批快照）與 2317 第 2 版（第 1 批快照）；
+    決策第 53 節：12/02 發布第 3 批 2454 報告第 1 版（Agent v2）。"""
     by = {r["signal_id"]: r for r in bfm.build(ROOT)["signals"]}
     assert by["fwd2-2330"]["published"] is True
     assert by["fwd2-2330"]["report_version"].startswith("rv-db6b0e1b")
     assert "rv-2ed6652e" in by["fwd1-2317"]["report_version"]
-    assert sorted(s for s, r in by.items() if r["published"]) == ["fwd1-2317", "fwd2-2330"]
+    assert by["fwd3-2454"]["report_version"].startswith("rv-7a55db06")
+    assert sorted(s for s, r in by.items() if r["published"]) == ["fwd1-2317", "fwd2-2330", "fwd3-2454"]
 
 
 def test_agent_version_per_row(tmp_path):

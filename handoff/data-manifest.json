@@ -1,0 +1,1472 @@
+{
+  "manifest_id": "v12-data-handoff",
+  "version": "w12-b-v1.2（待 D 確認、組長合併）",
+  "generated_at": "2026-11-29T12:00:00+08:00",
+  "generated_by": "B（黃意棠）",
+  "repo_commit": "9a37d67（main）＋本分支 B/w12-fwd3-2454",
+  "read_me": "handoff/v12-data-manifest.md（總覽）；handoff/data-reproduction.md（新電腦重現步驟）",
+  "hash_rule": "文字檔 sha256_lf（CRLF→LF 後計算，與 scripts/build_freeze.py 相同）；data/forward/*.json、PDF、PNG 與 data/raw/ 原始檔用原始位元組 sha256_raw",
+  "secrets_policy": "本清單與列出的檔案都不含 API 金鑰、token、密碼或個人聯絡資料；FINMIND_TOKEN、GEMINI 金鑰只放 .env（.gitignore），不進 repo。B 11/29 以關鍵字掃描列出的檔案，只出現 token 用量欄位（如 prompt_tokens），沒有憑證",
+  "groups": [
+    {
+      "group_id": "snapshot_30cases",
+      "title": "30 案實驗用凍結快照（第一段凍結，cutoff 2026-09-30）",
+      "files": [
+        {
+          "path": "data/financial-snapshots.json",
+          "role": "財報、股價、總經、證據的凍結快照；六工具預設讀這份",
+          "bytes": 224923,
+          "hash_basis": "sha256_lf",
+          "sha256": "c7ef3c9826d92243b61ad94cd86441b88fd6a238a6653d7337530dfabd2978cc",
+          "in_git": true,
+          "version": "v1.7-price-history",
+          "frozen": "stage1（修訂 1：11/11 補股價歷史）",
+          "generated_by": "scripts/build_snapshot_finmind.py；scripts/extend_price_history.py"
+        },
+        {
+          "path": "data/source-manifest.json",
+          "role": "W03 原始檔與人工檔清單（草稿版，凍結後以 v12-frozen-manifest 為準）",
+          "bytes": 18455,
+          "hash_basis": "sha256_lf",
+          "sha256": "e39784c065cfbb1793af9eaa4c429b1718d1e590d8c5d8be8ce7375e1ca2ab9f",
+          "in_git": true,
+          "version": "v1.3-w03",
+          "frozen": "stage1",
+          "generated_by": "scripts/build_source_manifest.py",
+          "note": "manual_files 的 balance_overrides.csv hash 是修訂 2 之前的舊值，現行值見 data/v12-frozen-manifest.json amendments[1]"
+        },
+        {
+          "path": "data/v12-frozen-manifest.json",
+          "role": "第一段凍結清單：所有資料、原始檔、人工檔、工具與 prompt 的 hash；含修訂 1、2",
+          "bytes": 23835,
+          "hash_basis": "sha256_lf",
+          "sha256": "e1cf4b66af5d336613b82bd227060bf709edb17967f011d9d3bfbd63fd6c1b20",
+          "in_git": true,
+          "version": "cases-v1",
+          "generated_by": "scripts/build_freeze.py"
+        },
+        {
+          "path": "data-freeze.md",
+          "role": "凍結說明、30 案清單、禁止改寫清單、簽核與修訂紀錄",
+          "bytes": 9246,
+          "hash_basis": "sha256_lf",
+          "sha256": "a28fdc22539943f0fd930df95fa04ec214fb8b43decda7194c0cd77983776d19",
+          "in_git": true,
+          "generated_by": "scripts/build_freeze.py"
+        },
+        {
+          "path": "data/price-history-twse-check.json",
+          "role": "股價歷史逐日與 TWSE STOCK_DAY 對帳結果（11/11）",
+          "bytes": 15435,
+          "hash_basis": "sha256_lf",
+          "sha256": "eb5df81628591a560f3d1800e2df32e3a290406f7ad81db00b6d36ff7e94776f",
+          "in_git": true,
+          "generated_by": "scripts/check_prices_twse.py"
+        }
+      ]
+    },
+    {
+      "group_id": "manual_inputs",
+      "title": "人工輸入檔（MOPS、FRED；凍結）",
+      "files": [
+        {
+          "path": "data/manual/announce_times.csv",
+          "role": "財報公告時間（MOPS 發言時間）→ available_at",
+          "bytes": 2087,
+          "hash_basis": "sha256_lf",
+          "sha256": "5a601ffc382f59041085e9fdf0633ad998d78c077e832ef35d8a213b95dd1b2f",
+          "in_git": true,
+          "source_ids": [
+            "mops_announce"
+          ],
+          "frozen": "stage1"
+        },
+        {
+          "path": "data/manual/balance_overrides.csv",
+          "role": "MOPS 負債覆寫（FinMind 缺科目時才用）",
+          "bytes": 2401,
+          "hash_basis": "sha256_lf",
+          "sha256": "43dbeaf82831c898b2bd2852e88d1b5145f6e5cb6a0fe085c68177b17fc11690",
+          "in_git": true,
+          "source_ids": [
+            "mops_balance_overrides"
+          ],
+          "frozen": "stage1（修訂 2：11/13 組長決定）"
+        },
+        {
+          "path": "data/manual/macro.csv",
+          "role": "FRED 總經值與發布時間（CPIAUCSL、FEDFUNDS）",
+          "bytes": 284,
+          "hash_basis": "sha256_lf",
+          "sha256": "f89367150a991b6e6961d9195acbf8857d31b0bd518173eb6f37c8a424ecd361",
+          "in_git": true,
+          "source_ids": [
+            "fred_macro"
+          ],
+          "frozen": "stage1"
+        },
+        {
+          "path": "data/manual/mops_control.csv",
+          "role": "MOPS 單季 EPS 對帳值",
+          "bytes": 47,
+          "hash_basis": "sha256_lf",
+          "sha256": "bee5773e26c33ec6f5acc900c694a8a0eb24298259b7ddf45bca1882a28641fe",
+          "in_git": true,
+          "source_ids": [
+            "mops_eps_direct"
+          ],
+          "frozen": "stage1"
+        }
+      ]
+    },
+    {
+      "group_id": "forward_9",
+      "title": "前瞻觀察 9 份（3 批 × 3 檔）",
+      "files": [
+        {
+          "path": "data/forward/financial-snapshots-2026-10-30.json",
+          "role": "前瞻快照（cutoff 2026-10-30 21:00）；位元組 hash，不轉換換行（.gitattributes -text）",
+          "bytes": 69417,
+          "hash_basis": "sha256_raw",
+          "sha256": "3ec3d8a09028d6f8d58bab6e71b613902572a23cee888f25d6b4b731552e5cca",
+          "in_git": true,
+          "version": "v1.8-forward-inputs",
+          "generated_by": "scripts/freeze_forward_batch.py → build_snapshot_finmind.py"
+        },
+        {
+          "path": "data/manual/forward/announce-2026-10-30.csv",
+          "role": "前瞻人工輸入（announce，2026-10-30）",
+          "bytes": 201,
+          "hash_basis": "sha256_lf",
+          "sha256": "fe944d4b2171bdb5b26ddc2b00bf70819b0fc1854923847afa999ebd6b90743d",
+          "in_git": true
+        },
+        {
+          "path": "data/manual/forward/evidence-2026-10-30.csv",
+          "role": "前瞻人工輸入（evidence，2026-10-30）",
+          "bytes": 9349,
+          "hash_basis": "sha256_lf",
+          "sha256": "fe65e491a97b376b1510c5058715b1ca1be4ead9926f8832ac13253c9ac9f742",
+          "in_git": true
+        },
+        {
+          "path": "data/manual/forward/macro-2026-10-30.csv",
+          "role": "前瞻人工輸入（macro，2026-10-30）",
+          "bytes": 1235,
+          "hash_basis": "sha256_lf",
+          "sha256": "d00ecb23cf8367b805186a4d2118bcbe46a70c794dd5dd489efd200083d99578",
+          "in_git": true
+        },
+        {
+          "path": "data/manual/forward/mops-control-2026-10-30.csv",
+          "role": "前瞻人工輸入（mops-control，2026-10-30）",
+          "bytes": 771,
+          "hash_basis": "sha256_lf",
+          "sha256": "7106fd9066da72e6ae3011ce47676e4714429a4a5bdf6e934e87ccab5210c1d2",
+          "in_git": true
+        },
+        {
+          "path": "data/forward/financial-snapshots-2026-11-06.json",
+          "role": "前瞻快照（cutoff 2026-11-06 21:00）；位元組 hash，不轉換換行（.gitattributes -text）",
+          "bytes": 70300,
+          "hash_basis": "sha256_raw",
+          "sha256": "f8bedf9f5c7e2af1b2607071d412342d8cd7c14d40fa53a297c4ed7b386a22fc",
+          "in_git": true,
+          "version": "v1.8-forward-inputs",
+          "generated_by": "scripts/freeze_forward_batch.py → build_snapshot_finmind.py"
+        },
+        {
+          "path": "data/manual/forward/announce-2026-11-06.csv",
+          "role": "前瞻人工輸入（announce，2026-11-06）",
+          "bytes": 284,
+          "hash_basis": "sha256_lf",
+          "sha256": "8a9fe4b0fecf4999243e09d64d9236971a717a31a9f6e9c7f9c48139c39a820a",
+          "in_git": true
+        },
+        {
+          "path": "data/manual/forward/evidence-2026-11-06.csv",
+          "role": "前瞻人工輸入（evidence，2026-11-06）",
+          "bytes": 9349,
+          "hash_basis": "sha256_lf",
+          "sha256": "fe65e491a97b376b1510c5058715b1ca1be4ead9926f8832ac13253c9ac9f742",
+          "in_git": true
+        },
+        {
+          "path": "data/manual/forward/macro-2026-11-06.csv",
+          "role": "前瞻人工輸入（macro，2026-11-06）",
+          "bytes": 1416,
+          "hash_basis": "sha256_lf",
+          "sha256": "e3fe2b3407aeea3902366b84c0cc9642fc6e899b7cad037ca0dd4e6ed39457b6",
+          "in_git": true
+        },
+        {
+          "path": "data/manual/forward/mops-control-2026-11-06.csv",
+          "role": "前瞻人工輸入（mops-control，2026-11-06）",
+          "bytes": 1118,
+          "hash_basis": "sha256_lf",
+          "sha256": "86126c987b8c17213e84789fc394207cc1b4112509793dd32a09c7dd43769a67",
+          "in_git": true
+        },
+        {
+          "path": "data/forward/financial-snapshots-2026-11-13.json",
+          "role": "前瞻快照（cutoff 2026-11-13 21:00）；位元組 hash，不轉換換行（.gitattributes -text）",
+          "bytes": 83297,
+          "hash_basis": "sha256_raw",
+          "sha256": "64d5032e8bc473d45bad732ee36cd6d6a276041aa2b7088bdcdd4c5cc860c3ac",
+          "in_git": true,
+          "version": "v1.8-forward-inputs",
+          "generated_by": "scripts/freeze_forward_batch.py → build_snapshot_finmind.py"
+        },
+        {
+          "path": "data/manual/forward/announce-2026-11-13.csv",
+          "role": "前瞻人工輸入（announce，2026-11-13）",
+          "bytes": 447,
+          "hash_basis": "sha256_lf",
+          "sha256": "f0aa84e84e4a1520a56835d5e6106534d16a46f028471e52ffc369d1f06d1fad",
+          "in_git": true
+        },
+        {
+          "path": "data/manual/forward/evidence-2026-11-13.csv",
+          "role": "前瞻人工輸入（evidence，2026-11-13）",
+          "bytes": 17946,
+          "hash_basis": "sha256_lf",
+          "sha256": "3f7492b8c9b4f8d9c70ab77fb94360f81934956b4c1aac7d9ad02c4af453f929",
+          "in_git": true
+        },
+        {
+          "path": "data/manual/forward/macro-2026-11-13.csv",
+          "role": "前瞻人工輸入（macro，2026-11-13）",
+          "bytes": 1602,
+          "hash_basis": "sha256_lf",
+          "sha256": "c5bdfc3b699107aeebcfbafcdcc5bbc8fd6b611ecbc1efafb03f48bd47ada330",
+          "in_git": true
+        },
+        {
+          "path": "data/manual/forward/mops-control-2026-11-13.csv",
+          "role": "前瞻人工輸入（mops-control，2026-11-13）",
+          "bytes": 2186,
+          "hash_basis": "sha256_lf",
+          "sha256": "1f454434777aeef9721889ff638774ae67cfc6044a523fcacb8a71e3c7fedb2d",
+          "in_git": true
+        },
+        {
+          "path": "research/forward-batch-1-sources.json",
+          "role": "第 1 批來源與檢查清單（B，已凍結）",
+          "bytes": 18408,
+          "hash_basis": "sha256_lf",
+          "sha256": "47a5e6edea2762d31e32d32ab4eae58510294469500d3ae19ba682d1a5bddb45",
+          "in_git": true
+        },
+        {
+          "path": "research/forward-batch-1.json",
+          "role": "第 1 批凍結紀錄（快照 sha256、執行時間）",
+          "bytes": 2883,
+          "hash_basis": "sha256_lf",
+          "sha256": "8983b195a986005d866cdafc2bce968aa605e9d6fc8a199c3879774c90fa8a8f",
+          "in_git": true
+        },
+        {
+          "path": "research/forward-batch-1-reports.json",
+          "role": "第 1 批研究結果（草稿、覆核、預算）",
+          "bytes": 18573,
+          "hash_basis": "sha256_lf",
+          "sha256": "df932724604870779186204d9a2609aab4af2bb36665aa6f81e08d204a0fc002",
+          "in_git": true
+        },
+        {
+          "path": "research/forward-batch-1-audit.md",
+          "role": "第 1 批 B 稽核",
+          "bytes": 7840,
+          "hash_basis": "sha256_lf",
+          "sha256": "79c73d1fb27ba8b9e5b75ea36ddb30cf75bbf7895c86fadc9b8e2ce3628f9578",
+          "in_git": true
+        },
+        {
+          "path": "research/forward-batch-2-sources.json",
+          "role": "第 2 批來源與檢查清單（B，已凍結）",
+          "bytes": 10132,
+          "hash_basis": "sha256_lf",
+          "sha256": "9c275906c88f496f419447e46a79c6c76111a0e1132b1d5776e9461be395aa8e",
+          "in_git": true
+        },
+        {
+          "path": "research/forward-batch-2.json",
+          "role": "第 2 批凍結紀錄（快照 sha256、執行時間）",
+          "bytes": 4533,
+          "hash_basis": "sha256_lf",
+          "sha256": "08e1c5d0e5e5a5bc1ca5dd5cf4383cf4f990132110061303295f5b090cbdbecd",
+          "in_git": true
+        },
+        {
+          "path": "research/forward-batch-2-reports.json",
+          "role": "第 2 批研究結果（草稿、覆核、預算）",
+          "bytes": 16453,
+          "hash_basis": "sha256_lf",
+          "sha256": "42ba0eb15547e6f389304bf955655758b0fed76c6a82a0e93df7069c16a12732",
+          "in_git": true
+        },
+        {
+          "path": "research/forward-batch-2-audit.md",
+          "role": "第 2 批 B 稽核",
+          "bytes": 4622,
+          "hash_basis": "sha256_lf",
+          "sha256": "11e6c618b62abcd3f41adb08936665feb81054bf0227e69ebcb480a47ea6c076",
+          "in_git": true
+        },
+        {
+          "path": "research/forward-batch-3-sources.json",
+          "role": "第 3 批來源與檢查清單（B，已凍結）",
+          "bytes": 14676,
+          "hash_basis": "sha256_lf",
+          "sha256": "0edd874b51fdf4cff24327b7a99f00ec172c4f4486405d4a6f34c0691d2d9679",
+          "in_git": true
+        },
+        {
+          "path": "research/forward-batch-3.json",
+          "role": "第 3 批凍結紀錄（快照 sha256、執行時間）",
+          "bytes": 3565,
+          "hash_basis": "sha256_lf",
+          "sha256": "82af71313c96600bd547d3d288cf5296bb2348d3667c55d13ce8ce2894546766",
+          "in_git": true
+        },
+        {
+          "path": "research/forward-batch-3-reports.json",
+          "role": "第 3 批研究結果（草稿、覆核、預算）",
+          "bytes": 23723,
+          "hash_basis": "sha256_lf",
+          "sha256": "6e2ccc96de82b4449fbb0fca8588e962ce85f80b1f59de28a68928bcfe590d85",
+          "in_git": true
+        },
+        {
+          "path": "research/forward-batch-3-audit.md",
+          "role": "第 3 批 B 稽核",
+          "bytes": 10247,
+          "hash_basis": "sha256_lf",
+          "sha256": "e07d8084f0daba8ee385b3f6bb7731f41c0d44820748a097dca05e985c35bb97",
+          "in_git": true
+        },
+        {
+          "path": "research/forward-batch-3-obs-trace.json",
+          "role": "第 3 批 obs 引用追溯（組長端 DB 唯讀產出）",
+          "bytes": 11251,
+          "hash_basis": "sha256_lf",
+          "sha256": "286093b907996e375785dbabb777e0fedeb7f1e256934f07fc3dfd0023ebf60c",
+          "in_git": true
+        },
+        {
+          "path": "research/forward-manifest-9.json",
+          "role": "9 份前瞻總表（JSON）；12/02 起已發布 3 份",
+          "bytes": 20417,
+          "hash_basis": "sha256_lf",
+          "sha256": "43bc3b1bd42ffb932eb6f06fe958db693615bdeaebeb01c1feca00c588c49b70",
+          "in_git": true,
+          "generated_by": "scripts/build_forward_manifest.py"
+        },
+        {
+          "path": "evaluation/v12-forward-manifest.csv",
+          "role": "9 份前瞻總表（CSV）",
+          "bytes": 11458,
+          "hash_basis": "sha256_lf",
+          "sha256": "b56ec758ee92cd45bd83f698576cd10e13acc2bd7af2e88f41b97f1991b227b4",
+          "in_git": true,
+          "generated_by": "scripts/build_forward_manifest.py"
+        }
+      ]
+    },
+    {
+      "group_id": "cases",
+      "title": "30 案（10 開發＋20 保留）與案例快照",
+      "files": [
+        {
+          "path": "evaluation/dev-cases.json",
+          "role": "開發集 10 案",
+          "bytes": 9288,
+          "hash_basis": "sha256_lf",
+          "sha256": "491a32847e4dfb98333b6904a333c05832d2827bae98372a006588705dc87427",
+          "in_git": true,
+          "frozen": "stage1"
+        },
+        {
+          "path": "evaluation/dev-tasks.json",
+          "role": "開發集題目（task），11/13 起送 Agent",
+          "bytes": 2047,
+          "hash_basis": "sha256_lf",
+          "sha256": "a4acfb770a3ce95917e5db953849c3dbfcb6a41d83f8dcb06c2507a68ce4af81",
+          "in_git": true
+        },
+        {
+          "path": "fixtures/dev/case_fixtures.json",
+          "role": "開發集案例快照",
+          "bytes": 17617,
+          "hash_basis": "sha256_lf",
+          "sha256": "0576565a27030be0591f88710454806738ddee0d8553fb01d0eda75b35878280",
+          "in_git": true,
+          "version": "v1.6-w06",
+          "frozen": "stage1"
+        },
+        {
+          "path": "evaluation/test-cases-sealed.json",
+          "role": "保留集 20 案（含答案欄位）",
+          "bytes": 19568,
+          "hash_basis": "sha256_lf",
+          "sha256": "117335c01401137d21d4b1c90120be92f497f0969adda26a49a5213916d27835",
+          "in_git": true,
+          "frozen": "stage1；SEAL"
+        },
+        {
+          "path": "fixtures/test/test-cases-sealed.json",
+          "role": "保留集副本（與上一列內容相同）",
+          "bytes": 19568,
+          "hash_basis": "sha256_lf",
+          "sha256": "117335c01401137d21d4b1c90120be92f497f0969adda26a49a5213916d27835",
+          "in_git": true,
+          "frozen": "stage1；SEAL"
+        },
+        {
+          "path": "fixtures/test/case_fixtures.json",
+          "role": "保留集案例快照",
+          "bytes": 33249,
+          "hash_basis": "sha256_lf",
+          "sha256": "7d9a5eebe099f1b5ae173a0149b5e12f05210f1924840a9d28bf5045163efef2",
+          "in_git": true,
+          "version": "v2.0-w05",
+          "frozen": "stage1；SEAL"
+        },
+        {
+          "path": "fixtures/test/SEAL.json",
+          "role": "保留集封存紀錄（10/20）",
+          "bytes": 2690,
+          "hash_basis": "sha256_lf",
+          "sha256": "bc3ce53fbee648c7a84a62ea5d982acea99d8a9509b602c99e4e843ab76cfa74",
+          "in_git": true
+        },
+        {
+          "path": "evaluation/cases_manifest_v1.json",
+          "role": "30 案清單與 cases_digest（不含答案）",
+          "bytes": 27041,
+          "hash_basis": "sha256_lf",
+          "sha256": "b6cf6ebd7f9b1d17398765186b0bbbd8286baeb84f41c3bbd74f1c04fb9fdc8c",
+          "in_git": true,
+          "generated_by": "scripts/build_freeze.py"
+        },
+        {
+          "path": "evaluation/run-plan.json",
+          "role": "正式評估 60 run 的順序與配額日",
+          "bytes": 9646,
+          "hash_basis": "sha256_lf",
+          "sha256": "b5276f7450867a7e79a4281d8fd25b36946f93e5bbcb72a93ff6f3e5b498b7fd",
+          "in_git": true
+        }
+      ]
+    },
+    {
+      "group_id": "schema_contracts",
+      "title": "季度原始／派生 schema、工具契約與來源登記",
+      "files": [
+        {
+          "path": "data-contract.md",
+          "role": "資料口徑唯一規範（V1.10）：時間、單季差分、TTM、P/E、P/B、DCF、同業",
+          "bytes": 23253,
+          "hash_basis": "sha256_lf",
+          "sha256": "361481814adfbe833752499dca310c41249fc083277ae66a06cf7945a1337e19",
+          "in_git": true,
+          "frozen": "stage1"
+        },
+        {
+          "path": "data/v12-field-map.csv",
+          "role": "37 個欄位的型別、幣別、單位、期間類型、缺值處理、來源",
+          "bytes": 5786,
+          "hash_basis": "sha256_lf",
+          "sha256": "963d63203953f0eb85bb2f562f9024df9adcdbebbf872fe5419dd9be1750e35c",
+          "in_git": true,
+          "frozen": "stage1"
+        },
+        {
+          "path": "data/tool-field-map.md",
+          "role": "工具欄位對照",
+          "bytes": 14741,
+          "hash_basis": "sha256_lf",
+          "sha256": "54e913dee63b5af6b4f3e5ac278c347baf8125456159944c8778042ba60af428",
+          "in_git": true,
+          "frozen": "stage1"
+        },
+        {
+          "path": "data/tool-contracts.json",
+          "role": "六工具契約",
+          "bytes": 18848,
+          "hash_basis": "sha256_lf",
+          "sha256": "d6c4756b224acfaef6bad9644051a2fa8364e8404faa5d53597a68fd0467b549",
+          "in_git": true,
+          "version": "v1.2-w07",
+          "frozen": "stage1"
+        },
+        {
+          "path": "fixtures/tool-responses.json",
+          "role": "六工具契約 fixture（34 筆，不是評估案例）",
+          "bytes": 37328,
+          "hash_basis": "sha256_lf",
+          "sha256": "72e5c52ea081c5340f65384a1e73a1963538cd879e31f44592871ab72019906a",
+          "in_git": true,
+          "version": "v1.4-w02",
+          "frozen": "stage1"
+        },
+        {
+          "path": "data/v12-financial-fixtures.json",
+          "role": "人工驗算例與同業摘要",
+          "bytes": 37669,
+          "hash_basis": "sha256_lf",
+          "sha256": "3774d355b6df6ee7a90c977b28bc7f0c03a1a2323cfa4a247a2e2094f15b4d70",
+          "in_git": true,
+          "version": "v1.4-w02",
+          "frozen": "stage1"
+        },
+        {
+          "path": "source-register.csv",
+          "role": "19 個來源 ID 的端點、口徑、可得時間規則、狀態",
+          "bytes": 7688,
+          "hash_basis": "sha256_lf",
+          "sha256": "7b70f6be739677390b92b3e1b8ee50fd6adbc2cb5960f71272ca5ba510e62dc1",
+          "in_git": true,
+          "frozen": "stage1"
+        },
+        {
+          "path": "data/v12-adapter-tests.md",
+          "role": "轉接層測試說明",
+          "bytes": 7981,
+          "hash_basis": "sha256_lf",
+          "sha256": "aa326f85a8870b543db292e14c46f2d27407bb982fbcfaa074a938c80f169f13",
+          "in_git": true
+        }
+      ]
+    },
+    {
+      "group_id": "peer_graph",
+      "title": "同業組與關係圖",
+      "files": [
+        {
+          "path": "data/v12-peer-snapshot.json",
+          "role": "同業快照：2454 主體、2379／3034 同業、2330 產業參照（不入平均）",
+          "bytes": 9344,
+          "hash_basis": "sha256_lf",
+          "sha256": "fc33742a47c29d47e8884cd5afc892fe4d6e3d454fc14090a3e7bd24d5303fca",
+          "in_git": true,
+          "version": "v1.8-w06",
+          "frozen": "stage1"
+        },
+        {
+          "path": "graph-approved.json",
+          "role": "F06 關係圖核准資料：3 點 2 線（F06 已延後，不屬 30 案輸入）",
+          "bytes": 3835,
+          "hash_basis": "sha256_lf",
+          "sha256": "1711626d99d7f2cc4dcd81dba6a28ee45020dd8d79535abeb1250a4fa6e477a5",
+          "in_git": true,
+          "version": "graph-v1"
+        },
+        {
+          "path": "graph-reviewed.csv",
+          "role": "關係原句、頁碼、文件日期（B 核對）",
+          "bytes": 1810,
+          "hash_basis": "sha256_lf",
+          "sha256": "f748c03169aec4c54927956aee44815dbe1121276f6f4707d9f53ee7c30f47a0",
+          "in_git": true,
+          "frozen": "stage1"
+        },
+        {
+          "path": "graph-source-register.csv",
+          "role": "關係圖來源登記（年報、同業快照）",
+          "bytes": 1609,
+          "hash_basis": "sha256_lf",
+          "sha256": "d08ce3e0a1b309e118856672802b398985b9cabecd241c2bee3e78eaec961acb",
+          "in_git": true,
+          "frozen": "stage1"
+        },
+        {
+          "path": "data/v12-graph-dictionary.md",
+          "role": "關係圖欄位字典",
+          "bytes": 3774,
+          "hash_basis": "sha256_lf",
+          "sha256": "642d070468491dda7987f937614cbca99e0d58ad4631fb29cf5922e52f89cb9a",
+          "in_git": true
+        },
+        {
+          "path": "data/v12-capacity-and-graph-audit.md",
+          "role": "容量與關係圖稽核；含 5 份年報 PDF 的 sha256（原檔不進 git）",
+          "bytes": 10158,
+          "hash_basis": "sha256_lf",
+          "sha256": "34111333572b9d8649cd053be561f4ef62b6a6a5ef0cc6c96e0f75d9a7d86041",
+          "in_git": true
+        }
+      ]
+    },
+    {
+      "group_id": "reconciliation",
+      "title": "數字核對紀錄",
+      "files": [
+        {
+          "path": "data/v12-mops-reconciliation.csv",
+          "role": "快照 vs MOPS 原文 250 筆對帳（全部一致）",
+          "bytes": 27681,
+          "hash_basis": "sha256_lf",
+          "sha256": "767f666e8d9b83e4f3ad88d24f177cf3bccd73bb062d45eb5b13218650c441e1",
+          "in_git": true
+        },
+        {
+          "path": "data/v12-finance-fact-sheet.md",
+          "role": "金融事實清冊 V1.9",
+          "bytes": 14555,
+          "hash_basis": "sha256_lf",
+          "sha256": "5d6fd0d13d7f5e0439be74b3f36b7fc1df3e4274a3008e165df1615b85a168f5",
+          "in_git": true,
+          "frozen": "stage1"
+        },
+        {
+          "path": "data/v12-report-audit.csv",
+          "role": "報告稽核基準表（W07）",
+          "bytes": 19120,
+          "hash_basis": "sha256_lf",
+          "sha256": "16fb447286441cfb281e02aaa393a3a020235e8c959d02749af6ab76d176eb2f",
+          "in_git": true
+        },
+        {
+          "path": "evaluation/source-audit-final.md",
+          "role": "來源稽核最終版 v1.0",
+          "bytes": 9149,
+          "hash_basis": "sha256_lf",
+          "sha256": "f5038fd0405281d6f60d2f7b2361205d044e44df89c3bf665de2947504bf3c06",
+          "in_git": true
+        },
+        {
+          "path": "data/storage-and-safety-w08.md",
+          "role": "儲存與安全（W08）",
+          "bytes": 9251,
+          "hash_basis": "sha256_lf",
+          "sha256": "0351d9535d8c2096b35c4e336ac2b7bb45afaf335b542af839afcec33ab0f7b4",
+          "in_git": true
+        }
+      ]
+    },
+    {
+      "group_id": "report_samples",
+      "title": "已核准報告樣本（W07-A 驗收，run_label=MOCK）",
+      "files": [
+        {
+          "path": "reports/v12-online-pdf/manifest.json",
+          "role": "核准 JSON／PDF 與版本清單",
+          "bytes": 2382,
+          "hash_basis": "sha256_lf",
+          "sha256": "363018032b0cb87635f8f53752c0d3710de57486aa36896a6f7d8d4652249fb5",
+          "in_git": true
+        },
+        {
+          "path": "reports/v12-online-pdf/2317-rv-915bb95c-9fbd-435b-8fdd-5e83188e24d7.json",
+          "role": "核准 JSON／PDF 與版本清單",
+          "bytes": 10048,
+          "hash_basis": "sha256_lf",
+          "sha256": "4e8b8aa15d188efe1840e8f858b628aaffb7873c599201d096bea7daffed0803",
+          "in_git": true
+        },
+        {
+          "path": "reports/v12-online-pdf/2317-rv-915bb95c-9fbd-435b-8fdd-5e83188e24d7.pdf",
+          "role": "核准 JSON／PDF 與版本清單",
+          "bytes": 243207,
+          "hash_basis": "sha256_raw",
+          "sha256": "ddb9599b2285945642ca71a86d87839e94582004130677d4996f095ba3a876ef",
+          "in_git": true
+        },
+        {
+          "path": "reports/v12-online-pdf/2330-rv-d407e7cc-cf7c-4c8a-a210-9d3452d75454.json",
+          "role": "核准 JSON／PDF 與版本清單",
+          "bytes": 10694,
+          "hash_basis": "sha256_lf",
+          "sha256": "a8d3c3c047768eb5b60e0767ed2836143c4a93cc7123c1436dff985e43a5488b",
+          "in_git": true
+        },
+        {
+          "path": "reports/v12-online-pdf/2330-rv-d407e7cc-cf7c-4c8a-a210-9d3452d75454.pdf",
+          "role": "核准 JSON／PDF 與版本清單",
+          "bytes": 411006,
+          "hash_basis": "sha256_raw",
+          "sha256": "585953fcf537426b140034418db972d6dac69239c0b97184f93425514a0c22d9",
+          "in_git": true
+        },
+        {
+          "path": "reports/v12-online-pdf/2454-rv-a520d5cc-7b34-4f0d-b5ee-008fbddd6f83.json",
+          "role": "核准 JSON／PDF 與版本清單",
+          "bytes": 18030,
+          "hash_basis": "sha256_lf",
+          "sha256": "65596f6058f603419424e38b4b7b9278fc40aac520cb7b130a419401161a5ee7",
+          "in_git": true
+        },
+        {
+          "path": "reports/v12-online-pdf/2454-rv-a520d5cc-7b34-4f0d-b5ee-008fbddd6f83.pdf",
+          "role": "核准 JSON／PDF 與版本清單",
+          "bytes": 407107,
+          "hash_basis": "sha256_raw",
+          "sha256": "7b654bb1cad33be62bf791146c3c340a809032f22707958541449f92e9784bcf",
+          "in_git": true
+        }
+      ]
+    },
+    {
+      "group_id": "db_migrations",
+      "title": "資料庫遷移與回滾（組長執行，B 不動正式資料）",
+      "files": [
+        {
+          "path": "supabase_migrations/20260521_add_fundamental_dcf_fields.sql",
+          "role": "年度 DCF 欄位（無對應回滾檔）",
+          "bytes": 1178,
+          "hash_basis": "sha256_lf",
+          "sha256": "2465075454b86498511850614c3543c27bd6bd48a392818d21564abd3a89b605",
+          "in_git": true
+        },
+        {
+          "path": "supabase_migrations/20260928_v12_research_jobs.sql",
+          "role": "研究 job 表",
+          "bytes": 4980,
+          "hash_basis": "sha256_lf",
+          "sha256": "9c52c0bf385d9dba893f01ee0eda6773064745d33fa0958f78d04bc41a88ae9e",
+          "in_git": true
+        },
+        {
+          "path": "supabase_migrations/20260928_v12_research_jobs_rollback.sql",
+          "role": "上一列的回滾",
+          "bytes": 365,
+          "hash_basis": "sha256_lf",
+          "sha256": "33b7be4e58c98a0f60c1ecf492e7ce0d654afaa952f61408d6f2825577f89cee",
+          "in_git": true
+        },
+        {
+          "path": "supabase_migrations/20261028_report_versions_store.sql",
+          "role": "報告版本表",
+          "bytes": 1432,
+          "hash_basis": "sha256_lf",
+          "sha256": "ad1d1f20b799bc617af3ebddd615ac4a05cf3b2f7ca39cd5921e211a2e16bff2",
+          "in_git": true
+        },
+        {
+          "path": "supabase_migrations/20261028_report_versions_store_rollback.sql",
+          "role": "上一列的回滾",
+          "bytes": 228,
+          "hash_basis": "sha256_lf",
+          "sha256": "0e0f45e14fcc3bbf274d0dfc7f59670d0213383a70e6c07c89b907dce2f2cad6",
+          "in_git": true
+        }
+      ]
+    },
+    {
+      "group_id": "tools_code",
+      "title": "讀資料的程式（hash 供對照；第一段凍結的工具檔）",
+      "files": [
+        {
+          "path": "agents/tools_impl.py",
+          "role": "六工具實作（讀快照）",
+          "bytes": 21037,
+          "hash_basis": "sha256_lf",
+          "sha256": "f5d02c90f81e7cf8f7a20840422ded3d6e3fc3fc27dbb132c8d5fa2af9d89db1",
+          "in_git": true,
+          "frozen": "stage1（修訂 1）"
+        },
+        {
+          "path": "agents/calculator.py",
+          "role": "確定性計算",
+          "bytes": 13510,
+          "hash_basis": "sha256_lf",
+          "sha256": "ea8889df073682736a9f861c39915d55214b3d4fe0ea8e62b0d4761c044067d4",
+          "in_git": true,
+          "frozen": "stage1"
+        },
+        {
+          "path": "agents/register_tools.py",
+          "role": "工具註冊",
+          "bytes": 2563,
+          "hash_basis": "sha256_lf",
+          "sha256": "6468cf193c3d19c6f6a408cd11ee1c8a4793eafb52c85b549635633156a0bfd1",
+          "in_git": true,
+          "frozen": "stage1"
+        },
+        {
+          "path": "valuation_agent/dcf_model.py",
+          "role": "DCF（WACC 9%、g 3%）",
+          "bytes": 4011,
+          "hash_basis": "sha256_lf",
+          "sha256": "5e12d02892cf7facda748414da40bf6aa5234bb253d69893ebaddd46f89ef0e9",
+          "in_git": true,
+          "frozen": "stage1"
+        },
+        {
+          "path": "scripts/build_snapshot_finmind.py",
+          "role": "快照產生器（需 FINMIND_TOKEN 與網路）",
+          "bytes": 52758,
+          "hash_basis": "sha256_lf",
+          "sha256": "4abde1f783f7818f7b86523506fb586e27ab45f00c562404dcaca554620b53c4",
+          "in_git": true
+        },
+        {
+          "path": "scripts/build_freeze.py",
+          "role": "凍結與 --verify",
+          "bytes": 32181,
+          "hash_basis": "sha256_lf",
+          "sha256": "408c04a1e837024d6ee4037b75712d7e080a47f1da823ea694ace8d092050fe0",
+          "in_git": true
+        },
+        {
+          "path": "scripts/check_cases.py",
+          "role": "案例檢查",
+          "bytes": 12695,
+          "hash_basis": "sha256_lf",
+          "sha256": "258127822c8488de4e7cbd628d1f4647b87dea666874c284a34da0d00414a73d",
+          "in_git": true
+        },
+        {
+          "path": "scripts/check_sources.py",
+          "role": "來源 ID 與 cutoff 檢查",
+          "bytes": 13256,
+          "hash_basis": "sha256_lf",
+          "sha256": "33ba82d1d8f60ed709cc97ff6455cdb88dbb143a4ead1777a80b00573c4a7fd2",
+          "in_git": true
+        },
+        {
+          "path": "scripts/verify_fact_sheet.py",
+          "role": "事實清冊重算",
+          "bytes": 4247,
+          "hash_basis": "sha256_lf",
+          "sha256": "3d572a6c6058f7667eccf714ce52feab0d75aecc1e722306c5f97be5ab912dc7",
+          "in_git": true
+        },
+        {
+          "path": "scripts/build_forward_manifest.py",
+          "role": "前瞻總表產生",
+          "bytes": 14785,
+          "hash_basis": "sha256_lf",
+          "sha256": "f5d2fee56ca865c417f15b047ce7374f387bb9bbdd81256f8e28aa8e024150dd",
+          "in_git": true
+        },
+        {
+          "path": "scripts/audit_report.py",
+          "role": "報告／來源稽核（B）",
+          "bytes": 17704,
+          "hash_basis": "sha256_lf",
+          "sha256": "422195a9ed86394205b9678c5f571441221636b43bc55b922db5286f06fafab7",
+          "in_git": true
+        }
+      ]
+    }
+  ],
+  "raw_files": {
+    "note": "FinMind 原始回應不進 git（.gitignore data/raw/；FinMind 原始回應不轉散布）。27 個中 22 個在 B 電腦、5 個（凍結修訂 1 的股價檔）在組長端；兩邊 2026-12-03 各自核對 sha256 都相符（決策 55）",
+    "files": [
+      {
+        "path": "data/raw/finmind/TaiwanStockFinancialStatements_2330_74c3a822c42b.json",
+        "dataset": "TaiwanStockFinancialStatements",
+        "entity": "2330",
+        "captured_at": "2026-10-19T17:18:07+08:00",
+        "sha256": "74c3a822c42b6afbb1d40676bd96dac8fabe8caa779fd9b1c21274b8a0dae046",
+        "hash_basis": "sha256_raw",
+        "in_git": false,
+        "on_B_machine": true,
+        "hash_checked_on_B_machine": true
+      },
+      {
+        "path": "data/raw/finmind/TaiwanStockBalanceSheet_2330_78a896d9c7c9.json",
+        "dataset": "TaiwanStockBalanceSheet",
+        "entity": "2330",
+        "captured_at": "2026-10-19T17:18:07+08:00",
+        "sha256": "78a896d9c7c905ca7b693da38ec794962a2fce8031a9d61eaa70824d8b07be71",
+        "hash_basis": "sha256_raw",
+        "in_git": false,
+        "on_B_machine": true,
+        "hash_checked_on_B_machine": true
+      },
+      {
+        "path": "data/raw/finmind/TaiwanStockCashFlowsStatement_2330_6d1581983651.json",
+        "dataset": "TaiwanStockCashFlowsStatement",
+        "entity": "2330",
+        "captured_at": "2026-10-19T17:18:07+08:00",
+        "sha256": "6d1581983651e1cc0b316bb1662f462aad87dd0bc3b403d89352473012d03e5f",
+        "hash_basis": "sha256_raw",
+        "in_git": false,
+        "on_B_machine": true,
+        "hash_checked_on_B_machine": true
+      },
+      {
+        "path": "data/raw/finmind/TaiwanStockFinancialStatements_2317_5229282b80dc.json",
+        "dataset": "TaiwanStockFinancialStatements",
+        "entity": "2317",
+        "captured_at": "2026-10-19T17:18:07+08:00",
+        "sha256": "5229282b80dc6bda4781bc1f8ff4e0ec1913b574bf716b94d8d18e5f29fe5f6e",
+        "hash_basis": "sha256_raw",
+        "in_git": false,
+        "on_B_machine": true,
+        "hash_checked_on_B_machine": true
+      },
+      {
+        "path": "data/raw/finmind/TaiwanStockBalanceSheet_2317_46d7b96474b7.json",
+        "dataset": "TaiwanStockBalanceSheet",
+        "entity": "2317",
+        "captured_at": "2026-10-19T17:18:08+08:00",
+        "sha256": "46d7b96474b7fddaec43eb9077ad247ba5c5fb38b6e230e99b4c0a761c0bbf06",
+        "hash_basis": "sha256_raw",
+        "in_git": false,
+        "on_B_machine": true,
+        "hash_checked_on_B_machine": true
+      },
+      {
+        "path": "data/raw/finmind/TaiwanStockCashFlowsStatement_2317_476006bbf638.json",
+        "dataset": "TaiwanStockCashFlowsStatement",
+        "entity": "2317",
+        "captured_at": "2026-10-19T17:18:08+08:00",
+        "sha256": "476006bbf63878c1758da1db325a26b3f34a5242b0bdfc88f9b482d5b76326ee",
+        "hash_basis": "sha256_raw",
+        "in_git": false,
+        "on_B_machine": true,
+        "hash_checked_on_B_machine": true
+      },
+      {
+        "path": "data/raw/finmind/TaiwanStockFinancialStatements_2454_a3cd58156f0a.json",
+        "dataset": "TaiwanStockFinancialStatements",
+        "entity": "2454",
+        "captured_at": "2026-10-19T17:18:08+08:00",
+        "sha256": "a3cd58156f0a781acade3765c699f328265bd16fd1cfdce51920ea9809124766",
+        "hash_basis": "sha256_raw",
+        "in_git": false,
+        "on_B_machine": true,
+        "hash_checked_on_B_machine": true
+      },
+      {
+        "path": "data/raw/finmind/TaiwanStockBalanceSheet_2454_937e40a91d1b.json",
+        "dataset": "TaiwanStockBalanceSheet",
+        "entity": "2454",
+        "captured_at": "2026-10-19T17:18:08+08:00",
+        "sha256": "937e40a91d1b18c284a233a212e200c3bddb6909e95096409c09502fa9dfb476",
+        "hash_basis": "sha256_raw",
+        "in_git": false,
+        "on_B_machine": true,
+        "hash_checked_on_B_machine": true
+      },
+      {
+        "path": "data/raw/finmind/TaiwanStockCashFlowsStatement_2454_6c61e30a189c.json",
+        "dataset": "TaiwanStockCashFlowsStatement",
+        "entity": "2454",
+        "captured_at": "2026-10-19T17:18:08+08:00",
+        "sha256": "6c61e30a189c915417cf394b4e5fbb07f664cbf8e19cc669c0e9e1932591a434",
+        "hash_basis": "sha256_raw",
+        "in_git": false,
+        "on_B_machine": true,
+        "hash_checked_on_B_machine": true
+      },
+      {
+        "path": "data/raw/finmind/TaiwanStockFinancialStatements_2379_9d8c64dda603.json",
+        "dataset": "TaiwanStockFinancialStatements",
+        "entity": "2379",
+        "captured_at": "2026-10-19T17:18:09+08:00",
+        "sha256": "9d8c64dda603d49821553d24dfd98290749e6573fa34367df0001ac0b3c509c5",
+        "hash_basis": "sha256_raw",
+        "in_git": false,
+        "on_B_machine": true,
+        "hash_checked_on_B_machine": true
+      },
+      {
+        "path": "data/raw/finmind/TaiwanStockBalanceSheet_2379_82d46e5a0bf6.json",
+        "dataset": "TaiwanStockBalanceSheet",
+        "entity": "2379",
+        "captured_at": "2026-10-19T17:18:09+08:00",
+        "sha256": "82d46e5a0bf6bdaeb90639180212ce802d807555d01207bc9cd99bf6a499c6d0",
+        "hash_basis": "sha256_raw",
+        "in_git": false,
+        "on_B_machine": true,
+        "hash_checked_on_B_machine": true
+      },
+      {
+        "path": "data/raw/finmind/TaiwanStockCashFlowsStatement_2379_0db685b14c0a.json",
+        "dataset": "TaiwanStockCashFlowsStatement",
+        "entity": "2379",
+        "captured_at": "2026-10-19T17:18:09+08:00",
+        "sha256": "0db685b14c0a9741a41bccc570e0e83bbb0cfed9815e78a4970bba579bfcab7c",
+        "hash_basis": "sha256_raw",
+        "in_git": false,
+        "on_B_machine": true,
+        "hash_checked_on_B_machine": true
+      },
+      {
+        "path": "data/raw/finmind/TaiwanStockFinancialStatements_3034_3410234b29d7.json",
+        "dataset": "TaiwanStockFinancialStatements",
+        "entity": "3034",
+        "captured_at": "2026-10-19T17:18:10+08:00",
+        "sha256": "3410234b29d7887e1e5cf878aa27afc47be3cc91694778e2a094b2807ee0e064",
+        "hash_basis": "sha256_raw",
+        "in_git": false,
+        "on_B_machine": true,
+        "hash_checked_on_B_machine": true
+      },
+      {
+        "path": "data/raw/finmind/TaiwanStockBalanceSheet_3034_0d82d615a3c1.json",
+        "dataset": "TaiwanStockBalanceSheet",
+        "entity": "3034",
+        "captured_at": "2026-10-19T17:18:10+08:00",
+        "sha256": "0d82d615a3c1b36579b8c8f2fee806ea7db6b4ad50b7016d7784e23cf4524d10",
+        "hash_basis": "sha256_raw",
+        "in_git": false,
+        "on_B_machine": true,
+        "hash_checked_on_B_machine": true
+      },
+      {
+        "path": "data/raw/finmind/TaiwanStockCashFlowsStatement_3034_fb7ba1de7e61.json",
+        "dataset": "TaiwanStockCashFlowsStatement",
+        "entity": "3034",
+        "captured_at": "2026-10-19T17:18:10+08:00",
+        "sha256": "fb7ba1de7e61d23f63bf8ed9115da4a7ec48bdefda587570a142bddb7ca1fc30",
+        "hash_basis": "sha256_raw",
+        "in_git": false,
+        "on_B_machine": true,
+        "hash_checked_on_B_machine": true
+      },
+      {
+        "path": "data/raw/finmind/TaiwanStockTradingDate_ALL_e9e18edc2ea7.json",
+        "dataset": "TaiwanStockTradingDate",
+        "entity": "ALL",
+        "captured_at": "2026-10-19T17:18:10+08:00",
+        "sha256": "e9e18edc2ea7068d1d12c6a97a5f38da7246d761beb20962af0653a096a2193c",
+        "hash_basis": "sha256_raw",
+        "in_git": false,
+        "on_B_machine": true,
+        "hash_checked_on_B_machine": true
+      },
+      {
+        "path": "data/raw/finmind/TaiwanStockPrice_2330_64a825ed0238.json",
+        "dataset": "TaiwanStockPrice",
+        "entity": "2330",
+        "captured_at": "2026-10-19T17:18:10+08:00",
+        "sha256": "64a825ed02380f86f368c6e815c3b23ea4774bef2710806ed7339f0e84286f2b",
+        "hash_basis": "sha256_raw",
+        "in_git": false,
+        "on_B_machine": true,
+        "hash_checked_on_B_machine": true
+      },
+      {
+        "path": "data/raw/finmind/TaiwanStockPrice_2317_a08ee9b4a443.json",
+        "dataset": "TaiwanStockPrice",
+        "entity": "2317",
+        "captured_at": "2026-10-19T17:18:11+08:00",
+        "sha256": "a08ee9b4a443b8a9b70df0107c3dff3a97f92081639c5b509be03a89d556749b",
+        "hash_basis": "sha256_raw",
+        "in_git": false,
+        "on_B_machine": true,
+        "hash_checked_on_B_machine": true
+      },
+      {
+        "path": "data/raw/finmind/TaiwanStockPrice_2454_d8716e166cc0.json",
+        "dataset": "TaiwanStockPrice",
+        "entity": "2454",
+        "captured_at": "2026-10-19T17:18:11+08:00",
+        "sha256": "d8716e166cc0f59b96c3ebb7721ef221dabf872630db017397d4f823193a96d0",
+        "hash_basis": "sha256_raw",
+        "in_git": false,
+        "on_B_machine": true,
+        "hash_checked_on_B_machine": true
+      },
+      {
+        "path": "data/raw/finmind/TaiwanStockPrice_2379_5636e04a4417.json",
+        "dataset": "TaiwanStockPrice",
+        "entity": "2379",
+        "captured_at": "2026-10-19T17:18:11+08:00",
+        "sha256": "5636e04a4417a759d2c0032d9c01a35d7896f0cfaf7556eeda8d1247c0fc0e67",
+        "hash_basis": "sha256_raw",
+        "in_git": false,
+        "on_B_machine": true,
+        "hash_checked_on_B_machine": true
+      },
+      {
+        "path": "data/raw/finmind/TaiwanStockPrice_3034_330b9cf87f14.json",
+        "dataset": "TaiwanStockPrice",
+        "entity": "3034",
+        "captured_at": "2026-10-19T17:18:11+08:00",
+        "sha256": "330b9cf87f14eb47ea60087cc650b5aad9b6e46f0c6eddf3f90d98ba4c856f44",
+        "hash_basis": "sha256_raw",
+        "in_git": false,
+        "on_B_machine": true,
+        "hash_checked_on_B_machine": true
+      },
+      {
+        "path": "data/raw/finmind/TaiwanStockPrice_TAIEX_f16dfc92126b.json",
+        "dataset": "TaiwanStockPrice",
+        "entity": "TAIEX",
+        "captured_at": "2026-10-20T20:44:34+08:00",
+        "sha256": "f16dfc92126b20b24d27cebf74065a2bde35596fcc72b728e926a81350fe63b0",
+        "hash_basis": "sha256_raw",
+        "in_git": false,
+        "on_B_machine": true,
+        "hash_checked_on_B_machine": true
+      },
+      {
+        "path": "data/raw/finmind/TaiwanStockPrice_2330_bbffdfa78497.json",
+        "dataset": "TaiwanStockPrice",
+        "entity": "2330",
+        "captured_at": "2026-11-11T20:18:39+08:00",
+        "sha256": "bbffdfa78497aae2edcbc75698d28de18b2f175b915f7297393b7db70acdb353",
+        "hash_basis": "sha256_raw",
+        "in_git": false,
+        "on_B_machine": false,
+        "hash_checked_on_B_machine": false,
+        "checked_on_lead_machine": "2026-12-03 相符（決策 55）"
+      },
+      {
+        "path": "data/raw/finmind/TaiwanStockPrice_2317_40be8e187920.json",
+        "dataset": "TaiwanStockPrice",
+        "entity": "2317",
+        "captured_at": "2026-11-11T20:18:40+08:00",
+        "sha256": "40be8e187920291f09162bdbc7dfd89da0b87214886dae5555bbe1a18d6523be",
+        "hash_basis": "sha256_raw",
+        "in_git": false,
+        "on_B_machine": false,
+        "hash_checked_on_B_machine": false,
+        "checked_on_lead_machine": "2026-12-03 相符（決策 55）"
+      },
+      {
+        "path": "data/raw/finmind/TaiwanStockPrice_2454_09a46fe8afd2.json",
+        "dataset": "TaiwanStockPrice",
+        "entity": "2454",
+        "captured_at": "2026-11-11T20:18:40+08:00",
+        "sha256": "09a46fe8afd25085cddf45500971cd3a77f533a11051667eafea29b90c36b77a",
+        "hash_basis": "sha256_raw",
+        "in_git": false,
+        "on_B_machine": false,
+        "hash_checked_on_B_machine": false,
+        "checked_on_lead_machine": "2026-12-03 相符（決策 55）"
+      },
+      {
+        "path": "data/raw/finmind/TaiwanStockPrice_2379_fceba4ccac95.json",
+        "dataset": "TaiwanStockPrice",
+        "entity": "2379",
+        "captured_at": "2026-11-11T20:18:40+08:00",
+        "sha256": "fceba4ccac95dcd414ae30982e25efcec3c8033e844b92863fcc6664370d961d",
+        "hash_basis": "sha256_raw",
+        "in_git": false,
+        "on_B_machine": false,
+        "hash_checked_on_B_machine": false,
+        "checked_on_lead_machine": "2026-12-03 相符（決策 55）"
+      },
+      {
+        "path": "data/raw/finmind/TaiwanStockPrice_3034_511728802613.json",
+        "dataset": "TaiwanStockPrice",
+        "entity": "3034",
+        "captured_at": "2026-11-11T20:18:41+08:00",
+        "sha256": "51172880261362814e6e860eb83b1429857ee4d16bffbccf3359edde36b81dc9",
+        "hash_basis": "sha256_raw",
+        "in_git": false,
+        "on_B_machine": false,
+        "hash_checked_on_B_machine": false,
+        "checked_on_lead_machine": "2026-12-03 相符（決策 55）"
+      }
+    ]
+  },
+  "external_local_files": [
+    {
+      "what": "5 份 114 年度年報 PDF（2454、2379、3034、2317、2330）",
+      "sha256_ref": "data/v12-capacity-and-graph-audit.md 第二節",
+      "in_git": false,
+      "kept_by": "B（本機）",
+      "reason": "只引用原句，不轉存全文",
+      "location": "C:\\Users\\20251222\\Downloads",
+      "verified": "2026-12-03 B 取回計算 sha256，5／5 與 data/v12-capacity-and-graph-audit.md 第二節相符"
+    }
+  ],
+  "sources_and_licenses": [
+    {
+      "provider": "FinMind",
+      "source_ids": [
+        "finmind_fs_income",
+        "finmind_bs",
+        "finmind_cf",
+        "finmind_price",
+        "finmind_trading_date",
+        "finmind_tw_market"
+      ],
+      "used_for": "財報（YTD／存量）、未還原收盤價、交易日、台股加權指數",
+      "terms_url": "https://finmind.github.io/en/PrivacyPolicy/",
+      "terms_summary": "官方條款：內容僅供教育與參考，資料錯誤或延遲不負責",
+      "project_rule": "原始回應不進 git、不轉散布（data/source-manifest.json license_note）；repo 只放由原始回應計算的快照數字與 hash",
+      "checked": "2026-11-29 B 讀官方條款頁；條款未明寫轉散布範圍，專案沿用較保守的規則"
+    },
+    {
+      "provider": "公開資訊觀測站（MOPS）",
+      "source_ids": [
+        "mops_announce",
+        "mops_eps_direct",
+        "mops_balance_overrides",
+        "mops_monthly_revenue",
+        "mops_investor_conference",
+        "mops_material_info"
+      ],
+      "used_for": "公告時間、單季 EPS 對帳、負債覆寫、證據原文、年報原句",
+      "terms_url": "https://www.twse.com.tw/zh/terms/use.html",
+      "terms_summary": "證交所網站使用規範：內容的智慧財產權屬證交所或權利人；引用或轉載須註明來源、保持完整",
+      "project_rule": "只引用原句並記頁碼與 sha256，不轉存全文（評估方法 4.9；graph-source-register.csv license_note）",
+      "checked": "2026-11-29 B 讀證交所使用規範"
+    },
+    {
+      "provider": "臺灣證券交易所 STOCK_DAY",
+      "source_ids": [
+        "twse_stock_day"
+      ],
+      "used_for": "股價對帳（不進快照）",
+      "terms_url": "https://www.twse.com.tw/zh/terms/use.html",
+      "terms_summary": "使用規範寫明：未經同意，禁止以自動化程式、指令碼、爬蟲等方式下載網站資料；但已授權政府資料開放平臺的資料不在此限",
+      "project_rule": "scripts/check_prices_twse.py 以程式抓 STOCK_DAY 對帳（組長端 11/11 執行一次）",
+      "checked": "組長 2026-12-03 確認（決策 55）：不在授權範圍；需要再對帳時，人工從證交所網站逐月下載，或用開放平臺上有的資料",
+      "risk": "已處理：11/11 組長端執行一次（105 次請求）列為研究限制；程式加上沒有 --twse-consent 就停止的檢查"
+    },
+    {
+      "provider": "FRED（聖路易聯準銀行）",
+      "source_ids": [
+        "fred_macro"
+      ],
+      "used_for": "CPIAUCSL、FEDFUNDS（人工輸入 data/manual/macro.csv）",
+      "terms_url": "https://fred.stlouisfed.org/legal/",
+      "terms_summary": "非商業、教育、個人用途可免費使用，須註明來源與經由 FRED 取得；有 copyright notice 的系列另有限制",
+      "project_rule": "本專題屬教育用途、不商業化；報告與文件註明資料來源 FRED",
+      "checked": "2026-11-29 B 讀 FRED 法律頁；2026-12-03 B 逐頁核對兩個系列頁：標籤皆為 Public Domain: Citation Requested，系列附註無版權聲明（頁首 copyrighted 提醒為 FRED 共用文字）",
+      "series_license": {
+        "CPIAUCSL": "Public Domain: Citation Requested（來源 U.S. Bureau of Labor Statistics，Release: Consumer Price Index）",
+        "FEDFUNDS": "Public Domain: Citation Requested（來源 Board of Governors of the Federal Reserve System (US)，Release: H.15 Selected Interest Rates）"
+      },
+      "citation_format": "來源機構, 系列名稱 [代碼], retrieved from FRED, Federal Reserve Bank of St. Louis; https://fred.stlouisfed.org/series/<代碼>"
+    },
+    {
+      "provider": "Supabase",
+      "source_ids": [
+        "supabase_db"
+      ],
+      "used_for": "job 與報告版本儲存（組長管理）",
+      "terms_url": null,
+      "terms_summary": "不屬資料來源授權；憑證只在 .env",
+      "project_rule": "B 不動正式資料，遷移交組長",
+      "checked": "不適用"
+    }
+  ],
+  "schemas": {
+    "rule_doc": "data-contract.md V1.10（唯一規範）",
+    "field_map": "data/v12-field-map.csv（37 欄）",
+    "raw_layer": {
+      "income_and_cash_flow": "FinMind 回傳 YTD 累計值（period_basis=ytd）",
+      "balance_sheet": "存量（instant），不可跨期相加",
+      "price": "未還原收盤價 raw_close；交易日 17:30 起可得",
+      "announce": "MOPS 發言時間；公告時間不明以 captured_at 判定"
+    },
+    "derived_layer": {
+      "single_quarter": "同公司、同年、同合併口徑的 YTD 差分；無前期不差分",
+      "ttm": "四個連續單季加總，任一缺或 EPS 為 unverified → null",
+      "pe": "同日收盤 ÷ TTM EPS；EPS≤0 → NA",
+      "pb": "收盤 ÷ BVPS；BVPS≤0 → NA",
+      "revenue_yoy_quarter": "本季單季 ÷ 去年同季單季 − 1；基期缺 → null",
+      "fcf": "營業現金流 − 正值資本支出",
+      "net_debt": "計息負債（長短期借款、應付公司債、應付短期票券）− 現金；不含租賃負債",
+      "dcf": "WACC 9%、g 3%、5 年 TTM FCF 持平；FCF≤0 不適用"
+    },
+    "units": "金額億元 TWD；股數百萬股；EPS、BVPS、股價元 TWD",
+    "required_fields": "期間、period_basis、available_at、幣別、單位、statement_basis、source_id、snapshot_id、content_hash"
+  },
+  "peer_group": {
+    "file": "data/v12-peer-snapshot.json",
+    "version": "v1.8-w06",
+    "subject": "2454",
+    "peers": [
+      "2379",
+      "3034"
+    ],
+    "industry_reference": "2330（不入同業平均）",
+    "price_as_of": "2026-09-30",
+    "cutoff_at": "2026-09-30T17:30:00+08:00",
+    "peer_avg": {
+      "pe": 23.23,
+      "pb": 6.29,
+      "revenue_yoy": 0.1363,
+      "n": 2
+    },
+    "rule": "最多 4 家；同一基準日未還原收盤；各自財報期與來源明示；0 次 LLM"
+  },
+  "relation_graph": {
+    "file": "graph-approved.json",
+    "version": "graph-v1",
+    "approved_at": "2026-10-25T10:46:33+08:00",
+    "nodes": 3,
+    "edges": 2,
+    "limits": {
+      "max_nodes": 20,
+      "max_edges": 30
+    },
+    "edges_list": [
+      "REL-01 2454→2330 晶圓代工供應（聯發科年報 p.74）",
+      "REL-02 2379→2330 晶圓代工供應（瑞昱年報 p.94）"
+    ],
+    "status": "F06 由組長 10/22 決定延後；不屬 30 案輸入、不得改寫案例",
+    "llm_usage": 0
+  },
+  "rollback": [
+    {
+      "what": "30 案凍結快照與人工檔",
+      "how": "不覆寫；要回到凍結狀態用 git 還原該檔，再跑 python scripts/build_freeze.py --verify。修改只能由組長以 --amend 記錄（已有修訂 1、2），案例變更須另立 cases-v2",
+      "commits": {
+        "stage1_freeze": "0b260ef（2026-10-25）",
+        "amendment_1_price_history": "17935b0（2026-11-11）",
+        "amendment_2_debt_overrides": "c8bdd2f（2026-11-13）",
+        "stage2_lock": "11d8a5e（2026-11-15）"
+      }
+    },
+    {
+      "what": "前瞻快照",
+      "how": "每批一份、只增不改；hash 記在 research/forward-batch-N.json，凍結工具拒絕覆寫",
+      "commits": {
+        "batch1": "4f06bf8",
+        "batch2": "1210864",
+        "batch3": "c8bdd2f"
+      }
+    },
+    {
+      "what": "資料庫結構",
+      "how": "20260928_v12_research_jobs 與 20261028_report_versions_store 各有 _rollback.sql；20260521 沒有回滾檔。只由組長在測試庫先執行（scripts/apply_migration.py），B 不清正式資料"
+    },
+    {
+      "what": "報告版本",
+      "how": "report_versions 只增不刪，PDF 在 Storage 只增不刪；舊版仍可讀（agents/publication.py）"
+    }
+  ],
+  "verification_2026_11_29": [
+    {
+      "command": "python scripts/build_freeze.py --verify",
+      "where": "雲端 clone（aedbac4）＋B 電腦的 22 個原始檔",
+      "exit": 0,
+      "result": "凍結紀錄一致（cases-v1，cases_digest 98af84030d45）；22 個原始檔 hash 相符，5 個不在 B 電腦（程式遇缺檔略過，另列）"
+    },
+    {
+      "command": "命令 A（data-reproduction.md 第三節）",
+      "where": "B 電腦的 90 個檔（取回後計算）與雲端 clone",
+      "exit": 0,
+      "result": "兩邊都是 檔案 90 不符 0"
+    },
+    {
+      "command": "python scripts/check_cases.py",
+      "exit": 0,
+      "result": "開發 10、保留 20、關係 2；錯誤 0"
+    },
+    {
+      "command": "python scripts/check_sources.py",
+      "exit": 0,
+      "result": "檢查 35 列；錯誤 0"
+    },
+    {
+      "command": "python scripts/verify_fact_sheet.py",
+      "exit": 0,
+      "result": "全部數字與 fact sheet 一致"
+    },
+    {
+      "command": "python scripts/build_forward_manifest.py --json-out tmp/fm.json --csv-out tmp/fm.csv",
+      "exit": 0,
+      "result": "重新產出與 repo 內兩份總表內容相同（CSV 只差檔尾換行）"
+    },
+    {
+      "command": "三份前瞻快照 sha256 vs research/forward-batch-N.json",
+      "exit": 0,
+      "result": "3／3 相符"
+    },
+    {
+      "command": "六工具載入 4 份快照（data/financial-snapshots.json＋3 份前瞻）：5 檔 × 財報、價格 1／5／20 日、總經、證據搜尋",
+      "exit": 0,
+      "result": "每份 ok 22／22；最新期別皆 2026Q2"
+    },
+    {
+      "command": "3 份核准報告 JSON 的 data 區塊重算（股價、價格視窗、TTM、各季、P/E、P/B、YoY、FCF、DCF 與敏感度、同業列與同業平均）",
+      "exit": 0,
+      "result": "183 個數字全部一致；2330 在同業平均排除名單；報告 fact 主張的數字都在 data 區塊內；PDF 與 JSON 的 hash 與 manifest.json 相符"
+    },
+    {
+      "command": "python -m pytest -q（資料相關 13 個測試檔）",
+      "exit": 0,
+      "result": "176 passed"
+    },
+    {
+      "command": "python -m pytest -q（全部）",
+      "exit": 1,
+      "result": "410 passed、8 failed、11 collection errors；全部是雲端環境缺套件（google.genai、fpdf、supabase、pymupdf、httpx），不是資料問題。請在 B 電腦 .venv 重跑全部"
+    },
+    {
+      "command": "12/02 第 3 批 2454 發布後：python scripts/build_forward_manifest.py；python -m pytest tests/test_forward_manifest.py；python scripts/build_freeze.py --verify --strict",
+      "where": "雲端 clone（9a37d67＋本分支）",
+      "exit": 0,
+      "result": "總表已發布 3（fwd1-2317、fwd2-2330、fwd3-2454）；14 passed；凍結紀錄一致。清單內 4 個檔（source-audit-final.md、build_forward_manifest.py、forward-manifest-9.json、v12-forward-manifest.csv）hash 已更新"
+    }
+  ],
+  "gaps": [
+    {
+      "item": "5 個股價原始檔（TaiwanStockPrice_*_bbffdfa78497 等，凍結修訂 1）不在 B 電腦",
+      "provider": "組長",
+      "action": "組長提供檔案或在組長端跑 --verify 並回報；B 不重抓（重抓的值可能不同）",
+      "status": "已完成 2026-12-03：組長端核對 5／5 相符（決策 55）"
+    },
+    {
+      "item": "TWSE STOCK_DAY 自動抓取是否符合證交所使用規範",
+      "provider": "組長",
+      "action": "確認是否屬政府資料開放平臺授權範圍",
+      "status": "已決定 2026-12-03（決策 55）：不在授權範圍；需要再對帳時，人工從證交所網站逐月下載，或用開放平臺上有的資料"
+    },
+    {
+      "item": "FRED 兩個系列是否有 copyright 標示",
+      "provider": "B",
+      "action": "逐頁核對 CPIAUCSL、FEDFUNDS 系列頁",
+      "status": "已完成 2026-12-03：兩個系列皆 Public Domain: Citation Requested"
+    },
+    {
+      "item": "已發布前瞻報告版本（rv-2ed6652e、rv-db6b0e1b、12/02 的 rv-7a55db06 等）的 JSON 不在 repo",
+      "provider": "組長／A",
+      "action": "如需 B 重算，請由 /api/ui/reports/<rv> 匯出；W10-A 一致性檢查已比對網頁、PDF、JSON"
+    },
+    {
+      "item": "5 份年報 PDF 原檔只在 B 電腦",
+      "provider": "B",
+      "action": "在 v12-data-manifest.md 記本機位置；sha256 已記在 data/v12-capacity-and-graph-audit.md",
+      "status": "已完成 2026-12-03：位置 C:\\Users\\20251222\\Downloads，sha256 5／5 相符"
+    },
+    {
+      "item": "B 電腦 .venv 全部測試",
+      "provider": "B",
+      "action": "照 data-reproduction.md 第四步執行並貼結果",
+      "status": "已完成 2026-12-03：pytest 572 passed；--verify --strict 一致；清單 90／90；原始檔 22／22；事實清冊一致"
+    }
+  ],
+  "verification_2026_12_03_B_machine": [
+    {
+      "command": ".venv\\Scripts\\python scripts\\build_freeze.py --verify --strict",
+      "time": "2026-12-03 00:32 前後",
+      "result": "凍結紀錄一致（cases-v1，cases_digest 98af84030d45）"
+    },
+    {
+      "command": ".venv\\Scripts\\python -m pytest -q",
+      "time": "2026-12-03 00:32 前後",
+      "result": "572 passed, 1 warning"
+    },
+    {
+      "command": "命令 A（data-reproduction.md 第三節）",
+      "time": "2026-12-03 12:32",
+      "result": "檔案 90 不符 0"
+    },
+    {
+      "command": "命令 B（data-reproduction.md 第三節）",
+      "time": "2026-12-03 12:32",
+      "result": "原始檔 有 22 / 27 不符 0"
+    },
+    {
+      "command": ".venv\\Scripts\\python scripts\\verify_fact_sheet.py",
+      "time": "2026-12-03 12:32",
+      "result": "全部數字與 fact sheet 一致"
+    },
+    {
+      "command": "5 份年報 PDF sha256",
+      "time": "2026-12-03",
+      "result": "5／5 與 data/v12-capacity-and-graph-audit.md 第二節相符"
+    },
+    {
+      "command": "命令 B（組長端，5 個股價原始檔）",
+      "time": "2026-12-03",
+      "result": "5／5 相符；組長端另 14 個原始檔也相符（決策 55）"
+    }
+  ]
+}
