@@ -1,7 +1,7 @@
 # V1.2 資料交接總覽（W12-B）
 
 - 負責：B（黃意棠）｜驗收：D 檢查財務與證據，組長合併
-- 版本：w12-b-v1.1（2026-12-02，對應 main 9a37d67；11/29 初版對應 aedbac4）
+- 版本：w12-b-v1.2（2026-12-03，對應 main 9a37d67；11/29 初版對應 aedbac4）
 - 機器讀清單：`handoff/data-manifest.json`（90 個檔與 27 個原始檔的 sha256、來源、版本、凍結狀態）
 - 重現步驟：`handoff/data-reproduction.md`
 
@@ -30,7 +30,7 @@
 | db_migrations | 3 個遷移、2 個回滾 | 5 | 組長執行 |
 | tools_code | 讀資料的程式（第一段凍結的 4 個工具檔＋7 個檢查／產生腳本） | 11 | hash 供對照 |
 
-不在 repo 的資料：FinMind 原始回應 27 個（B 電腦 22 個、組長端 5 個）、114 年度年報 PDF 5 份（B 電腦）、DB 與 Storage 的已發布報告（組長管理）。詳見 `data-reproduction.md` 第六節。
+不在 repo 的資料：FinMind 原始回應 27 個（B 電腦 22 個、組長端 5 個；兩邊 12/03 各自核對都相符）、114 年度年報 PDF 5 份（B 電腦 `C:\Users\20251222\Downloads`，12/03 核對 sha256 5／5 相符）、DB 與 Storage 的已發布報告（組長管理）。詳見 `data-reproduction.md` 第六節。
 
 ## 三、來源與授權
 
@@ -38,8 +38,8 @@
 |---|---|---|---|---|
 | FinMind | 財報、股價、交易日、加權指數 | 內容僅供教育與參考，錯誤或延遲不負責（[條款](https://finmind.github.io/en/PrivacyPolicy/)） | 原始回應不進 git、不轉散布；repo 只放計算後的快照與 hash | ✅ 條款未明寫轉散布範圍，沿用較保守規則 |
 | 公開資訊觀測站（MOPS） | 公告時間、EPS 對帳、負債覆寫、證據原文、年報原句 | 內容權利屬證交所或權利人；引用、轉載須註明來源、保持完整（[使用規範](https://www.twse.com.tw/zh/terms/use.html)） | 只引用原句並記頁碼與 sha256，不轉存全文 | ✅ |
-| 證交所 STOCK_DAY | 股價對帳（不進快照） | 未經同意，禁止用自動化程式、爬蟲等方式下載；已授權政府資料開放平臺的資料除外（同上） | `scripts/check_prices_twse.py` 組長端 11/11 程式抓取一次 | ⚠️ **待組長確認**是否屬開放平臺授權範圍；確認前不建議再自動抓 |
-| FRED | CPIAUCSL、FEDFUNDS（人工輸入） | 非商業、教育、個人用途可免費使用，須註明經由 FRED 取得；有 copyright 標示的系列另有限制（[法律頁](https://fred.stlouisfed.org/legal/)） | 教育用途、註明來源 | ⚠️ 兩個系列頁的 copyright 標示 B 尚未逐頁核對 |
+| 證交所 STOCK_DAY | 股價對帳（不進快照） | 未經同意，禁止用自動化程式、爬蟲等方式下載；已授權政府資料開放平臺的資料除外（同上） | `scripts/check_prices_twse.py` 組長端 11/11 程式抓取一次 | ❌ 不在授權範圍；需要再對帳時，人工從證交所網站逐月下載，或用開放平臺上有的資料（決策 55，組長 12/03 確認；`check_prices_twse.py` 已加上沒有 `--twse-consent` 就停止的檢查） |
+| FRED | CPIAUCSL、FEDFUNDS（人工輸入） | 非商業、教育、個人用途可免費使用，須註明經由 FRED 取得；有 copyright 標示的系列另有限制（[法律頁](https://fred.stlouisfed.org/legal/)） | 教育用途、註明來源 | ✅ 12/03 B 逐頁核對：CPIAUCSL（來源 U.S. Bureau of Labor Statistics）與 FEDFUNDS（來源 Board of Governors of the Federal Reserve System）的系列標籤都是「Public Domain: Citation Requested」，系列附註沒有版權聲明；頁首「Data in this graph are copyrighted…」是 FRED 每頁共用的提醒。引用照 FRED 建議格式：「來源機構, 系列名稱 [代碼], retrieved from FRED, Federal Reserve Bank of St. Louis; 系列網址」 |
 
 **無機密資料**：B 11/29 以關鍵字（token、api key、secret、password、bearer、金鑰格式、電子郵件、手機號碼、身分證）掃描清單內全部檔案與 22 個原始檔，只出現模型用量欄位（如 `prompt_tokens`），沒有憑證或個人聯絡資料。
 
@@ -99,11 +99,11 @@
 
 | 項目 | 原因 | 提供人 |
 |---|---|---|
-| 5 個股價原始檔（凍結修訂 1）不在 B 電腦 | 11/11 在組長端產生 | 組長：提供檔案，或在組長端跑命令 B 回報 |
-| STOCK_DAY 自動抓取的授權 | 證交所使用規範限制自動化下載 | 組長確認 |
-| FRED 兩個系列的 copyright 標示 | 尚未逐頁核對 | B |
-| 年報 PDF 本機位置 | 原檔只在 B 電腦，路徑未登記 | B 補登在本節 |
-| B 電腦全部測試 | 雲端核對環境缺套件，只通過 410 個、其餘無法執行 | B 照 `data-reproduction.md` 第三、四節執行，記在第八節 |
+| ~~5 個股價原始檔（凍結修訂 1）不在 B 電腦~~ | ✅ 組長端 12/03 核對 5／5 相符（決策 55）；原始檔照規則不進 git、不轉散布 | 組長 |
+| ~~STOCK_DAY 自動抓取的授權~~ | ✅ 組長 12/03 確認：不在授權範圍；需要再對帳時，人工從證交所網站逐月下載，或用開放平臺上有的資料（決策 55） | 組長 |
+| ~~FRED 兩個系列的 copyright 標示~~ | ✅ 12/03 已核對：兩個系列都是 Public Domain: Citation Requested（第三節） | B |
+| ~~年報 PDF 本機位置~~ | ✅ 12/03 已登記：B 電腦 `C:\Users\20251222\Downloads`，5 個檔名同 `data/v12-capacity-and-graph-audit.md` 第二節；B 取回計算 sha256，5／5 與該節記錄相符 | B |
+| ~~B 電腦全部測試~~ | ✅ 12/03 已執行：pytest 572 passed；凍結 --verify --strict 一致；交接清單 90／90、原始檔 22／22（另 5 個在組長端）、事實清冊一致（`data-reproduction.md` 第八節） | B |
 | **CR 建議（未自行修改）** | `scripts/audit_report.py` 讀不懂新版報告 JSON 的巢狀欄位：把 `{value: …}` 當成空值，把同業列當主體比，把價格視窗每天都和 cutoff 收盤比，所以跑出假的 fail。建議改成依每列 ticker 與 trade_date 比對，或改用本次的重算方法 | 組長決定是否排入 |
 | **CR 建議（未自行修改）** | 新增 `scripts/verify_data_manifest.py`，取代 `data-reproduction.md` 的兩行命令 | 組長決定 |
 
@@ -115,3 +115,4 @@
 |---|---|---|
 | 2026-11-29 | w12-b-v1 | B 初版：清單、來源與授權、schema、數字核對、同業與關係圖、回滾、缺口 |
 | 2026-12-02 | w12-b-v1.1 | 第 3 批 2454 發布（決策紀錄第 53 節）：前瞻總表已發布改為 3，清單內 4 個檔的 hash 更新（`evaluation/source-audit-final.md`、`scripts/build_forward_manifest.py`、`research/forward-manifest-9.json`、`evaluation/v12-forward-manifest.csv`）；90 個檔重新核對 0 不符 |
+| 2026-12-03 | w12-b-v1.2 | 依 D 12/03 意見補完 B 的三個待補項目：FRED 兩個系列的授權（Public Domain: Citation Requested）、年報 PDF 本機位置與 sha256 複核、B 電腦執行紀錄；依決策 55 記入組長端 5 個股價原始檔核對 5／5 相符、STOCK_DAY 不在授權範圍。清單內 90 個檔沒有變動 |

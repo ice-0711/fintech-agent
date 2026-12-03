@@ -1,6 +1,6 @@
 {
   "manifest_id": "v12-data-handoff",
-  "version": "w12-b-v1.1（待 D 驗收、組長合併）",
+  "version": "w12-b-v1.2（待 D 確認、組長合併）",
   "generated_at": "2026-11-29T12:00:00+08:00",
   "generated_by": "B（黃意棠）",
   "repo_commit": "9a37d67（main）＋本分支 B/w12-fwd3-2454",
@@ -853,7 +853,7 @@
     }
   ],
   "raw_files": {
-    "note": "FinMind 原始回應不進 git（.gitignore data/raw/；FinMind 原始回應不轉散布）。27 個中 22 個在 B 電腦、hash 全部相符；另 5 個是 11/11 組長端補股價歷史時產生（凍結修訂 1），B 電腦沒有，需組長提供或由組長端核對",
+    "note": "FinMind 原始回應不進 git（.gitignore data/raw/；FinMind 原始回應不轉散布）。27 個中 22 個在 B 電腦、5 個（凍結修訂 1 的股價檔）在組長端；兩邊 2026-12-03 各自核對 sha256 都相符（決策 55）",
     "files": [
       {
         "path": "data/raw/finmind/TaiwanStockFinancialStatements_2330_74c3a822c42b.json",
@@ -1106,7 +1106,8 @@
         "hash_basis": "sha256_raw",
         "in_git": false,
         "on_B_machine": false,
-        "hash_checked_on_B_machine": false
+        "hash_checked_on_B_machine": false,
+        "checked_on_lead_machine": "2026-12-03 相符（決策 55）"
       },
       {
         "path": "data/raw/finmind/TaiwanStockPrice_2317_40be8e187920.json",
@@ -1117,7 +1118,8 @@
         "hash_basis": "sha256_raw",
         "in_git": false,
         "on_B_machine": false,
-        "hash_checked_on_B_machine": false
+        "hash_checked_on_B_machine": false,
+        "checked_on_lead_machine": "2026-12-03 相符（決策 55）"
       },
       {
         "path": "data/raw/finmind/TaiwanStockPrice_2454_09a46fe8afd2.json",
@@ -1128,7 +1130,8 @@
         "hash_basis": "sha256_raw",
         "in_git": false,
         "on_B_machine": false,
-        "hash_checked_on_B_machine": false
+        "hash_checked_on_B_machine": false,
+        "checked_on_lead_machine": "2026-12-03 相符（決策 55）"
       },
       {
         "path": "data/raw/finmind/TaiwanStockPrice_2379_fceba4ccac95.json",
@@ -1139,7 +1142,8 @@
         "hash_basis": "sha256_raw",
         "in_git": false,
         "on_B_machine": false,
-        "hash_checked_on_B_machine": false
+        "hash_checked_on_B_machine": false,
+        "checked_on_lead_machine": "2026-12-03 相符（決策 55）"
       },
       {
         "path": "data/raw/finmind/TaiwanStockPrice_3034_511728802613.json",
@@ -1150,7 +1154,8 @@
         "hash_basis": "sha256_raw",
         "in_git": false,
         "on_B_machine": false,
-        "hash_checked_on_B_machine": false
+        "hash_checked_on_B_machine": false,
+        "checked_on_lead_machine": "2026-12-03 相符（決策 55）"
       }
     ]
   },
@@ -1160,7 +1165,9 @@
       "sha256_ref": "data/v12-capacity-and-graph-audit.md 第二節",
       "in_git": false,
       "kept_by": "B（本機）",
-      "reason": "只引用原句，不轉存全文"
+      "reason": "只引用原句，不轉存全文",
+      "location": "C:\\Users\\20251222\\Downloads",
+      "verified": "2026-12-03 B 取回計算 sha256，5／5 與 data/v12-capacity-and-graph-audit.md 第二節相符"
     }
   ],
   "sources_and_licenses": [
@@ -1205,8 +1212,8 @@
       "terms_url": "https://www.twse.com.tw/zh/terms/use.html",
       "terms_summary": "使用規範寫明：未經同意，禁止以自動化程式、指令碼、爬蟲等方式下載網站資料；但已授權政府資料開放平臺的資料不在此限",
       "project_rule": "scripts/check_prices_twse.py 以程式抓 STOCK_DAY 對帳（組長端 11/11 執行一次）",
-      "checked": "待組長確認：STOCK_DAY 是否屬政府資料開放平臺授權範圍；確認前不建議再自動抓取",
-      "risk": "medium"
+      "checked": "組長 2026-12-03 確認（決策 55）：不在授權範圍；需要再對帳時，人工從證交所網站逐月下載，或用開放平臺上有的資料",
+      "risk": "已處理：11/11 組長端執行一次（105 次請求）列為研究限制；程式加上沒有 --twse-consent 就停止的檢查"
     },
     {
       "provider": "FRED（聖路易聯準銀行）",
@@ -1217,7 +1224,12 @@
       "terms_url": "https://fred.stlouisfed.org/legal/",
       "terms_summary": "非商業、教育、個人用途可免費使用，須註明來源與經由 FRED 取得；有 copyright notice 的系列另有限制",
       "project_rule": "本專題屬教育用途、不商業化；報告與文件註明資料來源 FRED",
-      "checked": "2026-11-29 B 讀 FRED 法律頁；兩個系列的 copyright 標示未逐頁核對，列入待辦"
+      "checked": "2026-11-29 B 讀 FRED 法律頁；2026-12-03 B 逐頁核對兩個系列頁：標籤皆為 Public Domain: Citation Requested，系列附註無版權聲明（頁首 copyrighted 提醒為 FRED 共用文字）",
+      "series_license": {
+        "CPIAUCSL": "Public Domain: Citation Requested（來源 U.S. Bureau of Labor Statistics，Release: Consumer Price Index）",
+        "FEDFUNDS": "Public Domain: Citation Requested（來源 Board of Governors of the Federal Reserve System (US)，Release: H.15 Selected Interest Rates）"
+      },
+      "citation_format": "來源機構, 系列名稱 [代碼], retrieved from FRED, Federal Reserve Bank of St. Louis; https://fred.stlouisfed.org/series/<代碼>"
     },
     {
       "provider": "Supabase",
@@ -1387,17 +1399,20 @@
     {
       "item": "5 個股價原始檔（TaiwanStockPrice_*_bbffdfa78497 等，凍結修訂 1）不在 B 電腦",
       "provider": "組長",
-      "action": "組長提供檔案或在組長端跑 --verify 並回報；B 不重抓（重抓的值可能不同）"
+      "action": "組長提供檔案或在組長端跑 --verify 並回報；B 不重抓（重抓的值可能不同）",
+      "status": "已完成 2026-12-03：組長端核對 5／5 相符（決策 55）"
     },
     {
       "item": "TWSE STOCK_DAY 自動抓取是否符合證交所使用規範",
       "provider": "組長",
-      "action": "確認是否屬政府資料開放平臺授權範圍"
+      "action": "確認是否屬政府資料開放平臺授權範圍",
+      "status": "已決定 2026-12-03（決策 55）：不在授權範圍；需要再對帳時，人工從證交所網站逐月下載，或用開放平臺上有的資料"
     },
     {
       "item": "FRED 兩個系列是否有 copyright 標示",
       "provider": "B",
-      "action": "逐頁核對 CPIAUCSL、FEDFUNDS 系列頁"
+      "action": "逐頁核對 CPIAUCSL、FEDFUNDS 系列頁",
+      "status": "已完成 2026-12-03：兩個系列皆 Public Domain: Citation Requested"
     },
     {
       "item": "已發布前瞻報告版本（rv-2ed6652e、rv-db6b0e1b、12/02 的 rv-7a55db06 等）的 JSON 不在 repo",
@@ -1407,12 +1422,51 @@
     {
       "item": "5 份年報 PDF 原檔只在 B 電腦",
       "provider": "B",
-      "action": "在 v12-data-manifest.md 記本機位置；sha256 已記在 data/v12-capacity-and-graph-audit.md"
+      "action": "在 v12-data-manifest.md 記本機位置；sha256 已記在 data/v12-capacity-and-graph-audit.md",
+      "status": "已完成 2026-12-03：位置 C:\\Users\\20251222\\Downloads，sha256 5／5 相符"
     },
     {
       "item": "B 電腦 .venv 全部測試",
       "provider": "B",
-      "action": "照 data-reproduction.md 第四步執行並貼結果"
+      "action": "照 data-reproduction.md 第四步執行並貼結果",
+      "status": "已完成 2026-12-03：pytest 572 passed；--verify --strict 一致；清單 90／90；原始檔 22／22；事實清冊一致"
+    }
+  ],
+  "verification_2026_12_03_B_machine": [
+    {
+      "command": ".venv\\Scripts\\python scripts\\build_freeze.py --verify --strict",
+      "time": "2026-12-03 00:32 前後",
+      "result": "凍結紀錄一致（cases-v1，cases_digest 98af84030d45）"
+    },
+    {
+      "command": ".venv\\Scripts\\python -m pytest -q",
+      "time": "2026-12-03 00:32 前後",
+      "result": "572 passed, 1 warning"
+    },
+    {
+      "command": "命令 A（data-reproduction.md 第三節）",
+      "time": "2026-12-03 12:32",
+      "result": "檔案 90 不符 0"
+    },
+    {
+      "command": "命令 B（data-reproduction.md 第三節）",
+      "time": "2026-12-03 12:32",
+      "result": "原始檔 有 22 / 27 不符 0"
+    },
+    {
+      "command": ".venv\\Scripts\\python scripts\\verify_fact_sheet.py",
+      "time": "2026-12-03 12:32",
+      "result": "全部數字與 fact sheet 一致"
+    },
+    {
+      "command": "5 份年報 PDF sha256",
+      "time": "2026-12-03",
+      "result": "5／5 與 data/v12-capacity-and-graph-audit.md 第二節相符"
+    },
+    {
+      "command": "命令 B（組長端，5 個股價原始檔）",
+      "time": "2026-12-03",
+      "result": "5／5 相符；組長端另 14 個原始檔也相符（決策 55）"
     }
   ]
 }
