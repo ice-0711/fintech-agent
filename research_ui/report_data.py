@@ -113,7 +113,7 @@ def _sources(toolbox: SnapshotToolbox, refs: list[str], ticker: str, cutoff: str
         r = toolbox("read_evidence", {"evidence_version_id": ref})
         if r.get("status") != "ok":
             out.append({"id": ref, "resolved": False,
-                        "reason": "不是本快照的來源片段（例如工具觀察編號 obs-*），或 cutoff 前不可得"
+                        "reason": "快照中找不到這個片段，或它在資料截止之後才可得"
                         if r.get("status") == "no_data" else (r.get("reason") or r.get("status"))})
             continue
         d = r["data"]

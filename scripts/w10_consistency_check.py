@@ -123,6 +123,8 @@ def main() -> None:
     ap.add_argument("--dir", required=True)
     ap.add_argument("--http", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--title", default="v1.2 一致性回歸：已發布報告（第 1 批）")
+    ap.add_argument("--captured", default="2026-11-18（台北）")
     a = ap.parse_args()
     base = Path(a.dir)
     http = json.loads(Path(a.http).read_text(encoding="utf-8"))
@@ -140,8 +142,8 @@ def main() -> None:
         results.append({"rv": rv, "ticker": rep["ticker"], "version_no": rep["version_no"], "is_latest": rep["is_latest"],
                         "cutoff_at": rep["cutoff_at"], "pages": doc.page_count, "pdf_sha256": sha,
                         "pdf_hash_field": rep.get("pdf_hash"), "http": h, "rows": rows})
-    lines = ["# v1.2 一致性回歸：已發布報告（第 1 批）", "",
-             "- 擷取：2026-11-18（台北），Render https://fintech-agent-di0z.onrender.com，內建瀏覽器實際開啟",
+    lines = [f"# {a.title}", "",
+             f"- 擷取：{a.captured}，Render https://fintech-agent-di0z.onrender.com，內建瀏覽器實際開啟",
              "- 方法：同一個 report_version_id 的「核准 JSON（網頁的資料來源）」「網頁顯示文字」「PDF 文字」三方比對；"
              "以 JSON 為準，逐項在網頁與 PDF（去除空白，因 PDF 會換行）找同一字串；應為 NA 的值兩邊都要顯示 NA。"
              "程式：`scripts/w10_consistency_check.py`，原始擷取檔不放 repo。",

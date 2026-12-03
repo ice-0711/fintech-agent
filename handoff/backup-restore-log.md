@@ -38,3 +38,4 @@
 - 備份存在組長 Mac 的 `tmp/backups/`（不進 git，內含報告全文但無金鑰）。Mac 硬碟壞掉就一起不見；組長 11/02 決定：每次匯出後另存一份到 iCloud Drive `fintech-agent-backups/`（首份 20261102-171214 已存，掃描無金鑰字串）。
 - 沒有演練「還原回 Supabase」：需要時用 `supabase_migrations/20261028_report_versions_store.sql` 建表，再把 `report_versions.json` 逐列寫回、PDF 上傳回同一 storage key。已發布的 PDF 不可覆寫，所以只能還原到空的專案或空的 bucket。
 - Render 本身沒有需要備份的資料（研究不在 Render 跑，報告在 Supabase）。
+- 12/02 2454 發布後再匯出：`tmp/backups/20261202-151624`（5 份報告、5 份 PDF、14 個 job 資料庫），還原核對 19 項 PASS。iCloud 副本不含 `formal_v2.sqlite3`（正式實驗資料庫在公開對照表前只留組長 Mac，決策第 44、53 節），其餘 13 個照舊；掃描無金鑰字串。
