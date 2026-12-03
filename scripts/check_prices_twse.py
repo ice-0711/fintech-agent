@@ -1,5 +1,10 @@
 """把 data/financial-snapshots.json 的每日收盤價逐日和證交所 STOCK_DAY 對帳（組長 2026-11-11，決策 25）。
 
+不要再執行（2026-12-03，決策 55）：證交所使用條款「下載軟體或資料」禁止未經同意以自動程式、指令碼或爬蟲下載
+網站資料，STOCK_DAY 的按月查詢也不在「政府資料開放平臺」的授權範圍。這支程式 11/11 由組長端執行過一次
+（5 檔 × 21 個月，105 次請求），之後不再執行；沒有證交所的同意不要加 --twse-consent。需要重新對帳時，
+由人工從證交所網站逐月下載，或改用開放平臺上有的資料。
+
     .venv/bin/python scripts/check_prices_twse.py
 
 原快照的 5 個交易日已由 B 對過 TWSE（data-contract.md 第 228 行）。股價補成完整歷史後，新增的交易日
@@ -77,4 +82,7 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    if "--twse-consent" not in sys.argv[1:]:
+        sys.exit("停止：證交所使用條款禁止未經同意以程式下載網站資料（決策 55）。11/11 的對帳結果在 "
+                 "data/price-history-twse-check.json；要重新對帳請人工從證交所網站下載。")
     sys.exit(main())
