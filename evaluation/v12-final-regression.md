@@ -9,7 +9,7 @@
 | 項目 | 內容 |
 |---|---|
 | 程式版本 | `kk1030-bit/fintech-agent` main。12/04 初稿跑的是 `a5aa733`；12/06 依組長要求拉最新 main 重跑，commit `38a8df275c1d834a4b1d884ed2196f1ff5d5d91d`（2026-12-06 15:27 +08:00，決策 58） |
-| #58（D 盲評與誤報補充）、#60（B 交接包 v1.2） | 12/06 的 main（38a8df2）已含兩者內容：`scores-D.txt`（md5 21c02a9c…）、`scores-D-fp.txt`（md5 dad2c6b8…）與我交的一致；`handoff/` 的 v1.2 檔案也在 main。所以本表跑的就是含這兩份內容的 main（12/04 的 a5aa733 當時尚未含 #60 的 handoff 檔） |
+| #58（D 盲評與誤報補充）、#60（B 交接包 v1.2） | 12/06 的 main（38a8df2）已含兩者內容：`scores-D.txt`（md5 21c02a9c…）、`scores-D-fp.txt`（md5 dad2c6b8…）與我交的一致；`handoff/` 的 v1.2 檔案也在 main。#60 在 12/03 22:35 已合併，a5aa733 也已含這些檔，所以兩個 commit 的結果都是含這兩份內容的 main |
 | 執行環境 | 雲端 Linux、Python 3.13.18、pytest 9.1.1，`pip install -r requirements-agent.txt` |
 | 網路／金鑰／模型 | 沒用到：全部離線，0 次 LLM 呼叫，沒有連正式 Supabase |
 | 凍結 | cases-v1，cases_digest `98af84030d45` |
@@ -79,24 +79,25 @@
 
 命令（結果 exit 0，重跑一次輸出逐位元相同）：
 
-`python3 scripts/forward_eval.py --signals signals-9.json --prices evaluation/forward/prices-20261204.csv --calendar evaluation/forward/trading-calendar-20261204.csv --actions actions.json --as-of 2026-12-06T15:30:00+08:00 --out v12-forward-returns-20261204.csv --summary-out v12-forward-returns-20261204-summary.json`
+`python3 scripts/forward_eval.py --signals evaluation/forward/signals-9.json --prices evaluation/forward/prices-20261204.csv --calendar evaluation/forward/trading-calendar-20261204.csv --actions evaluation/forward/actions.json --as-of 2026-12-06T15:30:00+08:00 --out evaluation/v12-forward-returns-20261204.csv --summary-out evaluation/v12-forward-returns-20261204-summary.json`
 
-- signals-9.json：由 `evaluation/v12-forward-manifest.csv` 9 列整理（signal_id、ticker、cutoff、direction）；9 份方向都是 none，所以只列報酬，不算命中率（命中分母 0）。
-- actions.json：取自 `research/forward-batch-1-sources.json` 的 corporate_actions（2330 除息日 2026-12-10；2454 除息日 2027-01-05）。第 3 批觀察窗內有台積電 12/10 除息，只標記、報酬不調整。
+- `evaluation/forward/signals-9.json`：由 `evaluation/v12-forward-manifest.csv` 9 列整理（signal_id、ticker、cutoff、direction）；9 份方向都是 none，所以只列報酬，不算命中率（命中分母 0）。
+- `evaluation/forward/actions.json`：取自 `research/forward-batch-1-sources.json` 的 corporate_actions（2330 除息日 2026-12-10；2454 除息日 2027-01-05）。第 3 批觀察窗內有台積電 12/10 除息，只標記、報酬不調整。
 - 規則：進場＝cutoff 後下一交易日開盤；D1／D5／D20＝第 1／5／20 個持有交易日收盤；raw 未還原。
+- 版本：第 1、2 批是 Agent v1，第 3 批是 Agent v2（版本規則要求前瞻報告逐份標版本，見 `handoff/agent-version-changes.md`），不混著比。
 - 結果（小樣本觀察，不證明預測能力）：
 
-| 訊號 | 進場日（開盤） | D1 | D5 | D20 |
-|---|---|---|---|---|
-| fwd1-2330 | 2026-11-02 | +0.87% | -7.58% | -5.63% |
-| fwd1-2317 | 2026-11-02 | +2.66% | -8.18% | -10.43% |
-| fwd1-2454 | 2026-11-02 | +4.75% | -10.55% | -2.90% |
-| fwd2-2330 | 2026-11-09 | +1.13% | +6.33% | +2.26% |
-| fwd2-2317 | 2026-11-09 | +5.52% | +6.40% | -1.55% |
-| fwd2-2454 | 2026-11-09 | +5.37% | +16.55% | +8.91% |
-| fwd3-2330 | 2026-11-16 | -5.34% | -14.53% | NA（窗口超出日曆，12/11 收盤才可得） |
-| fwd3-2317 | 2026-11-16 | -8.19% | -11.76% | NA（窗口超出日曆，12/11 收盤才可得） |
-| fwd3-2454 | 2026-11-16 | -7.44% | -18.29% | NA（窗口超出日曆，12/11 收盤才可得） |
+| 訊號 | Agent 版本 | 進場日（開盤） | D1 | D5 | D20 |
+|---|---|---|---|---|---|
+| fwd1-2330 | v1 | 2026-11-02 | +0.87% | -7.58% | -5.63% |
+| fwd1-2317 | v1 | 2026-11-02 | +2.66% | -8.18% | -10.43% |
+| fwd1-2454 | v1 | 2026-11-02 | +4.75% | -10.55% | -2.90% |
+| fwd2-2330 | v1 | 2026-11-09 | +1.13% | +6.33% | +2.26% |
+| fwd2-2317 | v1 | 2026-11-09 | +5.52% | +6.40% | -1.55% |
+| fwd2-2454 | v1 | 2026-11-09 | +5.37% | +16.55% | +8.91% |
+| fwd3-2330 | v2 | 2026-11-16 | -5.34% | -14.53% | NA（窗口超出日曆，12/11 收盤才可得） |
+| fwd3-2317 | v2 | 2026-11-16 | -8.19% | -11.76% | NA（窗口超出日曆，12/11 收盤才可得） |
+| fwd3-2454 | v2 | 2026-11-16 | -7.44% | -18.29% | NA（窗口超出日曆，12/11 收盤才可得） |
 
 - 第 3 批 D20 是 12/11 收盤（17:30 後才可得），定稿時照規定記 NA；9 份中有 3 個 NA，原因都是 `window_beyond_calendar`。
 - 5 份「證據不足」的訊號也列了報酬，因為它們是前瞻觀察的一部分；它們沒有方向，不影響任何命中率。
