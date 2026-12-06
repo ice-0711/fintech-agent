@@ -9,7 +9,7 @@
 | 項目 | 內容 |
 |---|---|
 | 程式版本 | `kk1030-bit/fintech-agent` main。12/04 初稿跑的是 `a5aa733`；12/06 依組長要求拉最新 main 重跑，commit `38a8df275c1d834a4b1d884ed2196f1ff5d5d91d`（2026-12-06 15:27 +08:00，決策 58） |
-| #58（D 盲評與誤報補充）、#60（B 交接包 v1.2） | 兩個都**還沒合併進 main**（最後 commit 分別為 `cc8e8aa`、`cb3b4f9`）。所以本表只代表 main，不含這兩個 PR 的內容 |
+| #58（D 盲評與誤報補充）、#60（B 交接包 v1.2） | 12/06 的 main（38a8df2）已含兩者內容：`scores-D.txt`（md5 21c02a9c…）、`scores-D-fp.txt`（md5 dad2c6b8…）與我交的一致；`handoff/` 的 v1.2 檔案也在 main。所以本表跑的就是含這兩份內容的 main（12/04 的 a5aa733 當時尚未含 #60 的 handoff 檔） |
 | 執行環境 | 雲端 Linux、Python 3.13.18、pytest 9.1.1，`pip install -r requirements-agent.txt` |
 | 網路／金鑰／模型 | 沒用到：全部離線，0 次 LLM 呼叫，沒有連正式 Supabase |
 | 凍結 | cases-v1，cases_digest `98af84030d45` |
@@ -25,6 +25,7 @@
 | 4 | `python3 scripts/check_sources.py` | 檢查 35 列；錯誤 0，exit 0 |
 | 5 | `python3 scripts/verify_fact_sheet.py` | 全部數字與 fact sheet 一致（2330：PE 28.74、PB 10.0；DCF 每股 975.52，WACC 9%、g 3%），exit 0 |
 | 6 | `python3 scripts/build_forward_manifest.py --root . --json-out tmp/fm.json --csv-out tmp/fm.csv` | 9 列（已研究 9、通過覆核 4、證據不足 5、已發布 3）；重算出的 CSV 與 repo 內 `evaluation/v12-forward-manifest.csv` **逐位元相同**，exit 0 |
+| 7 | 依 `handoff/data-reproduction.md` 的雜湊規則（文字檔 CRLF→LF 後 sha256；PDF、PNG、forward JSON 用原始位元組），逐筆核對 `handoff/data-manifest.json` 的 90 筆檔案（38a8df2） | 90／90 一致，0 不符、0 缺檔；27 個 FinMind 原始檔不進 git，這次沒核（5 個股價檔由組長端核對 5／5，決策 55） |
 
 備註：`build_forward_manifest.py` 沒有 `--check` 參數（我第一次加了，exit 2），所以改用輸出再比對的方式。輸出檔跑完已刪除，沒有留在 repo。
 
