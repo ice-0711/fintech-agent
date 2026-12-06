@@ -1,0 +1,59 @@
+{
+ "batch_id": "forward-batches-1-3",
+ "signals": [
+  {
+   "signal_id": "fwd1-2330",
+   "ticker": "2330",
+   "signal_cutoff_at": "2026-10-30T21:00:00+08:00",
+   "direction": "none"
+  },
+  {
+   "signal_id": "fwd1-2317",
+   "ticker": "2317",
+   "signal_cutoff_at": "2026-10-30T21:00:00+08:00",
+   "direction": "none"
+  },
+  {
+   "signal_id": "fwd1-2454",
+   "ticker": "2454",
+   "signal_cutoff_at": "2026-10-30T21:00:00+08:00",
+   "direction": "none"
+  },
+  {
+   "signal_id": "fwd2-2330",
+   "ticker": "2330",
+   "signal_cutoff_at": "2026-11-06T21:00:00+08:00",
+   "direction": "none"
+  },
+  {
+   "signal_id": "fwd2-2317",
+   "ticker": "2317",
+   "signal_cutoff_at": "2026-11-06T21:00:00+08:00",
+   "direction": "none"
+  },
+  {
+   "signal_id": "fwd2-2454",
+   "ticker": "2454",
+   "signal_cutoff_at": "2026-11-06T21:00:00+08:00",
+   "direction": "none"
+  },
+  {
+   "signal_id": "fwd3-2330",
+   "ticker": "2330",
+   "signal_cutoff_at": "2026-11-13T21:00:00+08:00",
+   "direction": "none"
+  },
+  {
+   "signal_id": "fwd3-2317",
+   "ticker": "2317",
+   "signal_cutoff_at": "2026-11-13T21:00:00+08:00",
+   "direction": "none"
+  },
+  {
+   "signal_id": "fwd3-2454",
+   "ticker": "2454",
+   "signal_cutoff_at": "2026-11-13T21:00:00+08:00",
+   "direction": "none"
+  }
+ ]
+}
