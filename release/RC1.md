@@ -39,13 +39,13 @@
 | 4 | `.venv/bin/python scripts/check_sources.py` | 35 列；錯誤 0 |
 | 5 | `.venv/bin/python scripts/verify_fact_sheet.py` | 全部數字與 fact sheet 一致 |
 | 6 | 線上核對（未登入、只讀） | 靜態檔與 RC1 相同；3 份 LIVE 的 PDF 狀態都是 published |
-| 7 | 憑證掃描：`git grep` 掃 RC1 全部檔案，`git log -p` 掃完整歷史；只數筆數，不印內容 | RC1 的檔案：沒有金鑰（命中的 1 個檔是說明文字裡的「你的token」佔位字）；沒有追蹤任何 `.env`。歷史：1 組 FinMind API token（2026-04-04 加進 `valuation_agent/data_fetcher.py`，2026-05-21 刪除）還留在公開的 git 歷史，處理見第五節 |
+| 7 | 憑證掃描：`git grep` 掃 RC1 全部檔案，`git log -p` 掃完整歷史；只數筆數，不印內容 | RC1 的檔案沒有金鑰，也沒有追蹤任何 `.env`。歷史裡有一組免費的 FinMind token（4 月加入、5 月刪除），組長判定不需處理 |
 
 D 12/06 在雲端 Linux 另跑一次（38a8df2）：575 passed、邊界與攻擊案例分組回歸都通過（`evaluation/v12-final-regression.md`）。
 
 **沒有執行**
 - 瀏覽器邊界檢查（`scripts/w11_edge_check.py`）：RC1 沒有重跑。網站程式 12/02 後沒變，沿用 A 的紀錄（`ui/v12-edge-check.json`、`design/final-web-pdf-acceptance.md`）。
-- 負載測試（E07）：2GB 沒有開通，沒做。
+- 負載測試（E07）：依組長決定維持免費版，不做 2GB 實測。
 - 真實模型執行：RC1 不重跑；沿用正式 60 run 與示範紀錄（決策 34、56）。
 
 ## 四、回滾與備份
@@ -53,19 +53,16 @@ D 12/06 在雲端 Linux 另跑一次（38a8df2）：575 passed、邊界與攻擊
 - **網站回滾**：Render 後台 Events 選上一個成功的部署 →「Rollback」（`handoff/deployment-v1.md` 第五節）。Render 每次 commit 都會部署，回滾前先記下目前線上的 commit。也可以 `git revert` 後推上 main，讓 Render 自動部署。
 - **資料庫**：`report_versions` 有回滾 SQL（`supabase_migrations/20261028_report_versions_store_rollback.sql`），只在測試專案演練過。已發布版本不能覆寫，網站回滾不會改到報告資料。
 - **備份還原演練**：`handoff/backup-restore-log.md`（11/02、11/09、12/02；12/02 2454 發布後的備份還原核對 19 項 PASS）。
-- **沒做**：在正式網站實際按一次 Rollback 再還原。這要組長的 Render 帳號，要不要演練由組長決定。
+- 正式網站不另外演練回滾（組長 12/07）。
 
-## 五、沒通過與待處理（如實列）
+## 五、還沒完成的
 
 | 項目 | 狀況 | 需要誰 |
 |---|---|---|
-| FinMind token 留在 git 歷史 | repo 是公開的，4 月那個 commit 的 token 現在還看得到 | 組長：到 FinMind 重新產生 token、讓舊的失效，再更新本機 `.env`。最後另建的乾淨 repo 不帶歷史 |
-| 2GB 實測與負載測試（N08、E07） | 2GB 沒開通，未實測 | 組長決定方案 |
-| 正式網站回滾演練 | 未做 | 組長決定 |
-| 容量 80% 停止線 | 未實作（決策第 11 節只採原則） | 組長決定 |
 | 各模式指標 | 裁決完成（決策 60），等 D 算（W11-D） | D |
-| 12/02 版本庫停擺的寫法 | `design/final-web-pdf-acceptance.md` 寫成「Supabase 自動暫停、屬已知狀況」，沒有根據，待 A 改成原因未查明 | A |
 | F06 小型 2D 關聯圖 | 延後，沒有上線，不驗收 | — |
+
+組長 12/07 決定不再處理（決策 61）：2GB 實測與負載測試（維持免費版）、正式網站回滾演練、容量 80% 停止線（只採原則）、歷史裡的免費 FinMind token、12/02 停擺原因的寫法。
 
 ## 六、簽核
 

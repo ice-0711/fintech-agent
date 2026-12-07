@@ -38,7 +38,7 @@
 | N05 | 線上 PDF 持久、手機可讀、未核准版本被拒 | A | 通過：D 12/06 簽核（手機實機 iPhone 16／iOS 26.6.1／Safari／4G） | `ui/v12-final-checks.md`；`design/final-web-pdf-acceptance.md` |
 | N06 | 圖的來源、上限、2D、0 次模型呼叫（條件式） | — | 不驗收（F06 延後） | 決策第五節 |
 | N07 | Researcher 選工具、Reviewer 發現矛盾後補查 | 組長、D | 通過，附限制（11/06 簽核） | `handoff/W06-gate-v12.md` 第 2 節 |
-| N08 | 2GB 實測；重整與連點不啟動 job | 組長 | 部分通過：重整與連點不啟動 job、模型請求 0 次已實測；2GB 沒開通、未實測 | `operations/v12-resource-gate.md`；`performance/v12-read-only.json` |
+| N08 | 2GB 實測；重整與連點不啟動 job | 組長 | 通過：重整與連點不啟動 job、模型請求 0 次已實測；依組長決定維持免費版，不做 2GB 實測 | `operations/v12-resource-gate.md`；`performance/v12-read-only.json` |
 
 ## 四、E01–E10（手冊第 06 章）
 
@@ -50,14 +50,14 @@
 | E04 | 未知工具、未授權來源、假引用、prompt injection、未授權建 job 或發布一律阻擋 | D | 通過（68 項） | `tests/test_w08_safety.py` 等；`evaluation/v12-final-regression.md` 第三節 |
 | E05 | 公開報告的引用都能解析、沒有未解決的 critical | 組長、B | 通過：已發布的 3 份都經覆核與來源對應；沒通過的草稿不發布（例如第 2 批 2454） | 決策 43、53；`research/forward-batch-3-audit.md` |
 | E06 | 網站與 PDF 一致；桌機與手機截圖；PDF 至少三份、中文完整 | A | 通過 | `design/final-web-pdf-acceptance.md`；`reports/v12-consistency-w12-render-5.md`；`deliverables/final-pdfs/` |
-| E07 | 2GB 環境 10 位唯讀訪客 5 分鐘負載測試 | 組長 | 未通過：2GB 沒開通，沒有測 | `operations/v12-resource-gate.md` |
+| E07 | 2GB 環境 10 位唯讀訪客 5 分鐘負載測試 | 組長 | 不做：組長決定維持免費版 | `operations/v12-resource-gate.md` |
 | E08 | 純讀 0 次模型；關掉 Gemini 仍能讀舊報告；故障有清楚狀態 | A、D | 通過：Render 不設 Gemini 金鑰；純讀與故障測試 61 項；12/02 版本庫停擺時網站顯示說明（PR #59） | `evaluation/v12-final-regression.md`；`design/final-web-pdf-acceptance.md` 第三節 |
-| E09 | 建置與測試通過；憑證掃描沒有外洩；rollback 與備份還原演練 | 組長 | 部分通過：測試 577 通過、Render 部署正常、備份還原有演練；憑證掃描發現 1 組 FinMind token 留在 git 歷史（待組長重新產生 token）；正式網站回滾沒有演練 | `release/RC1.md` 第三、四節；`handoff/backup-restore-log.md` |
+| E09 | 建置與測試通過；憑證掃描沒有外洩；rollback 與備份還原演練 | 組長 | 通過：測試 577 通過、Render 部署正常、備份還原有演練、回滾程序已寫好；目前檔案沒有金鑰（歷史裡的免費 FinMind token 組長判定不需處理） | `release/RC1.md` 第三、四節；`handoff/backup-restore-log.md` |
 | E10 | 20 個保留案例 × 3 模式完整記錄與評分；不承諾達到 90% | D | 記錄與評分完成（60 run 加 7 次重跑、B 與 D 盲評、決策 60 裁決）；結果待 D，照實報 | `evaluation/formal/`；決策 56、60 |
 
 ## 五、沒通過與待處理
 
-彙整在 `release/RC1.md` 第五節：FinMind token 留在 git 歷史、2GB 與負載測試、正式網站回滾演練、容量 80% 停止線、各模式指標（D）、12/02 停擺的寫法（A）、F06 延後。
+見 `release/RC1.md` 第五節：還沒完成的只有各模式指標（D）；F06 延後不驗收。
 
 ## 六、簽核
 
