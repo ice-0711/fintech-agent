@@ -1,7 +1,7 @@
 # V1.2 資料交接總覽（W12-B）
 
 - 負責：B（黃意棠）｜驗收：D 檢查財務與證據，組長合併
-- 版本：w12-b-v1.2（2026-12-03，對應 main 9a37d67；11/29 初版對應 aedbac4）
+- 版本：w12-b-v1.3（2026-12-06；資料仍對應 main 9a37d67；11/29 初版對應 aedbac4）
 - 機器讀清單：`handoff/data-manifest.json`（90 個檔與 27 個原始檔的 sha256、來源、版本、凍結狀態）
 - 重現步驟：`handoff/data-reproduction.md`
 
@@ -30,7 +30,7 @@
 | db_migrations | 3 個遷移、2 個回滾 | 5 | 組長執行 |
 | tools_code | 讀資料的程式（第一段凍結的 4 個工具檔＋7 個檢查／產生腳本） | 11 | hash 供對照 |
 
-不在 repo 的資料：FinMind 原始回應 27 個（B 電腦 22 個、組長端 5 個；兩邊 12/03 各自核對都相符）、114 年度年報 PDF 5 份（B 電腦 `C:\Users\20251222\Downloads`，12/03 核對 sha256 5／5 相符）、DB 與 Storage 的已發布報告（組長管理）。詳見 `data-reproduction.md` 第六節。
+不在 repo 的資料：FinMind 原始回應 27 個（B 電腦 22 個、組長端 5 個；兩邊 12/03 各自核對都相符）、114 年度年報 PDF 5 份（B 電腦的本機下載資料夾，12/03 核對 sha256 5／5 相符）、DB 與 Storage 的已發布報告（組長管理）。詳見 `data-reproduction.md` 第六節。
 
 ## 三、來源與授權
 
@@ -102,7 +102,7 @@
 | ~~5 個股價原始檔（凍結修訂 1）不在 B 電腦~~ | ✅ 組長端 12/03 核對 5／5 相符（決策 55）；原始檔照規則不進 git、不轉散布 | 組長 |
 | ~~STOCK_DAY 自動抓取的授權~~ | ✅ 組長 12/03 確認：不在授權範圍；需要再對帳時，人工從證交所網站逐月下載，或用開放平臺上有的資料（決策 55） | 組長 |
 | ~~FRED 兩個系列的 copyright 標示~~ | ✅ 12/03 已核對：兩個系列都是 Public Domain: Citation Requested（第三節） | B |
-| ~~年報 PDF 本機位置~~ | ✅ 12/03 已登記：B 電腦 `C:\Users\20251222\Downloads`，5 個檔名同 `data/v12-capacity-and-graph-audit.md` 第二節；B 取回計算 sha256，5／5 與該節記錄相符 | B |
+| ~~年報 PDF 本機位置~~ | ✅ 12/03 已登記：B 電腦的本機下載資料夾，5 個檔名同 `data/v12-capacity-and-graph-audit.md` 第二節；B 取回計算 sha256，5／5 與該節記錄相符 | B |
 | ~~B 電腦全部測試~~ | ✅ 12/03 已執行：pytest 572 passed；凍結 --verify --strict 一致；交接清單 90／90、原始檔 22／22（另 5 個在組長端）、事實清冊一致（`data-reproduction.md` 第八節） | B |
 | **CR 建議（未自行修改）** | `scripts/audit_report.py` 讀不懂新版報告 JSON 的巢狀欄位：把 `{value: …}` 當成空值，把同業列當主體比，把價格視窗每天都和 cutoff 收盤比，所以跑出假的 fail。建議改成依每列 ticker 與 trade_date 比對，或改用本次的重算方法 | 組長決定是否排入 |
 | **CR 建議（未自行修改）** | 新增 `scripts/verify_data_manifest.py`，取代 `data-reproduction.md` 的兩行命令 | 組長決定 |
@@ -116,3 +116,4 @@
 | 2026-11-29 | w12-b-v1 | B 初版：清單、來源與授權、schema、數字核對、同業與關係圖、回滾、缺口 |
 | 2026-12-02 | w12-b-v1.1 | 第 3 批 2454 發布（決策紀錄第 53 節）：前瞻總表已發布改為 3，清單內 4 個檔的 hash 更新（`evaluation/source-audit-final.md`、`scripts/build_forward_manifest.py`、`research/forward-manifest-9.json`、`evaluation/v12-forward-manifest.csv`）；90 個檔重新核對 0 不符 |
 | 2026-12-03 | w12-b-v1.2 | 依 D 12/03 意見補完 B 的三個待補項目：FRED 兩個系列的授權（Public Domain: Citation Requested）、年報 PDF 本機位置與 sha256 複核、B 電腦執行紀錄；依決策 55 記入組長端 5 個股價原始檔核對 5／5 相符、STOCK_DAY 不在授權範圍。清單內 90 個檔沒有變動 |
+| 2026-12-06 | w12-b-v1.3 | 依組長 12/06 意見，第二節與待補表的年報 PDF 位置改寫成「B 電腦的本機下載資料夾」，不留本機絕對路徑；資料與檔案清單不變 |

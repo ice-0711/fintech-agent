@@ -1,6 +1,6 @@
 {
   "manifest_id": "v12-data-handoff",
-  "version": "w12-b-v1.2（待 D 確認、組長合併）",
+  "version": "w12-b-v1.3（2026-12-06，拿掉本機絕對路徑；其餘同 v1.2）",
   "generated_at": "2026-11-29T12:00:00+08:00",
   "generated_by": "B（黃意棠）",
   "repo_commit": "9a37d67（main）＋本分支 B/w12-fwd3-2454",
@@ -1166,7 +1166,7 @@
       "in_git": false,
       "kept_by": "B（本機）",
       "reason": "只引用原句，不轉存全文",
-      "location": "C:\\Users\\20251222\\Downloads",
+      "location": "B 電腦的本機下載資料夾",
       "verified": "2026-12-03 B 取回計算 sha256，5／5 與 data/v12-capacity-and-graph-audit.md 第二節相符"
     }
   ],
@@ -1423,7 +1423,7 @@
       "item": "5 份年報 PDF 原檔只在 B 電腦",
       "provider": "B",
       "action": "在 v12-data-manifest.md 記本機位置；sha256 已記在 data/v12-capacity-and-graph-audit.md",
-      "status": "已完成 2026-12-03：位置 C:\\Users\\20251222\\Downloads，sha256 5／5 相符"
+      "status": "已完成 2026-12-03：位置在 B 電腦的本機下載資料夾，sha256 5／5 相符"
     },
     {
       "item": "B 電腦 .venv 全部測試",
