@@ -168,11 +168,13 @@ def compute(data: dict) -> dict:
         if allow is not None:
             ok = [r for r in a if allow[r["case_id"]]]
             bad = [r for r in a if not allow[r["case_id"]]]
+            # 規約 protocol-v1 第 5 點：資料不足的案例中，系統選 insufficient 並說明缺口的比例 → 分母是這些案例的全部答卷。
+            # 「選 insufficient」照 categories v1 第三節，只算分類為覆核擋下或 Researcher 判定不足的 run（格式失敗不算拒答）。
             refusal["reasonable_refusal"] = {
                 "num": sum(1 for r in ok if r in chosen_runs and r["refusal_gap_explained"] == "是"),
-                "den": sum(1 for r in ok if r["refusal_insufficient"] == "是")}
+                "den": len(ok)}
             refusal["allowed_cases_runs"] = len(ok)
-            refusal["complete_data_but_refused"] = sum(1 for r in bad if r["refusal_insufficient"] == "是")
+            refusal["complete_data_but_refused"] = {"num": sum(1 for r in bad if r in chosen_runs), "den": len(bad)}
         m["refusal"] = refusal
 
         # 執行狀態（表 5-1）與分類（表 5-5）；每個 run 用最新一次
@@ -188,7 +190,9 @@ def compute(data: dict) -> dict:
         m["stop_check"] = dict(Counter(r["stop_check"] for r in plan))
         valid = len(plan) - sum(1 for r in plan if r["category"] in ("未執行", "執行失敗", "格式失敗"))
         m["valid_format"] = {"num": valid, "den": len(plan)}
-        m["completion"] = {"num": m["status"]["succeeded"], "den": len(plan)}
+        # 決策 62：作業完成率的主要定義是格式有效（評估方法 4.6「有效格式與正確狀態」）；成功只並列參考
+        m["completion"] = dict(m["valid_format"])
+        m["succeeded_ref"] = {"num": m["status"]["succeeded"], "den": len(plan)}
 
         # 成本與效能（RQ3）：分析用的那一次；另列含重跑原紀錄的總量
         mine = [latest[r["run_id"]] for r in plan]
@@ -286,11 +290,15 @@ def render_md(res: dict) -> str:
     A("## 表 5-3b　拒答")
     A("")
     if res["allow_flags_given"]:
-        A("| 模式 | 合理拒答率 | 資料完整卻拒答 | 選證據不足的答卷 |")
-        A("|---|---|---|---|")
+        A("| 模式 | 答卷選證據不足 | 其中分類為覆核擋下或 Researcher 判定不足 | 其中說明缺口 | 合理拒答率 | 資料完整卻拒答 |")
+        A("|---|---|---|---|---|---|")
         for k in MODES:
             r = m[k]["refusal"]
-            A(f"| {k} | {f(r['reasonable_refusal'])} | {r['complete_data_but_refused']} | {r['chose_insufficient_answers']}／{m[k]['answers']} |")
+            A(f"| {k} | {r['chose_insufficient_answers']}／{m[k]['answers']} | {r['chose_and_counted_by_class']} | {r['explained_gap_among_counted']} | {f(r['reasonable_refusal'])} | {f(r['complete_data_but_refused'])} |")
+        A("")
+        A("- 合理拒答率＝允許停在證據不足的案例的全部答卷中，分類為覆核擋下或 Researcher 判定不足、且說明缺口的答卷（規約 protocol-v1 第 5 點；格式失敗不算拒答）。")
+        A("- 資料完整卻拒答＝不允許停在證據不足的案例的答卷中，分類為覆核擋下或 Researcher 判定不足的答卷。")
+        A("- 案例名單取自封存檔的 allow_insufficient 欄，只在組長端，不放進 repo（決策 62）；沒有名單時 `--check` 會略過這兩欄。")
     else:
         A("| 模式 | 答卷選證據不足 | 其中分類為覆核擋下或 Researcher 判定不足 | 其中說明缺口 | 合理拒答率 | 資料完整卻拒答 |")
         A("|---|---|---|---|---|---|")
@@ -302,14 +310,14 @@ def render_md(res: dict) -> str:
     A("")
     A("## 表 5-4　RQ3：作業完成與成本")
     A("")
-    A("| 模式 | 成功／計畫 run | 格式有效／計畫 run | 模型發送（中位數／p95） | 工具呼叫（中位數／p95） | token（中位數／p95） | 主動秒數（中位數／p95） | 端到端秒數（中位數／p95） | N |")
+    A("| 模式 | 作業完成率（格式有效／計畫 run） | 成功（參考） | 模型發送（中位數／p95） | 工具呼叫（中位數／p95） | token（中位數／p95） | 主動秒數（中位數／p95） | 端到端秒數（中位數／p95） | N |")
     A("|---|---|---|---|---|---|---|---|---|")
     for k in MODES:
         c = m[k]["cost"]
         pair = lambda key: f"{fmt_num(c[key]['median'])}／{fmt_num(c[key]['p95'])}"
-        A(f"| {k} | {f(m[k]['completion'])} | {f(m[k]['valid_format'])} | {pair('calls')} | {pair('tool_calls')} | {pair('tokens')} | {pair('active_seconds')} | {pair('end_to_end_seconds')} | {c['calls']['n']} |")
+        A(f"| {k} | {f(m[k]['completion'])} | {f(m[k]['succeeded_ref'])} | {pair('calls')} | {pair('tool_calls')} | {pair('tokens')} | {pair('active_seconds')} | {pair('end_to_end_seconds')} | {c['calls']['n']} |")
     A("")
-    A("- 作業完成率只表示格式與狀態，不代表內容正確。這裡先並列兩種算法：「成功」＝最後狀態 succeeded；「格式有效」＝沒有落在未執行、執行失敗、格式失敗的 run（含正常停在證據不足）。評估方法 4.6 寫「有效格式與正確狀態」，哪一種當作業完成率的主要數字，等 B、組長確認（見文末待確認）。")
+    A("- 作業完成率只表示格式與狀態，不代表內容正確。主要定義是「格式有效」＝沒有落在未執行、執行失敗、格式失敗的 run（含正常停在證據不足），對應評估方法 4.6 的「有效格式與正確狀態」；「成功」＝最後狀態 succeeded，只並列參考（組長 12/07，決策 62）。")
     A("- p95 用最近名次法（N=20 時是第 19 小的值）。分析用每個 run 最新一次；成本是免費層、已消耗配額，本次未計費。")
     A("- 含重跑原紀錄的總量：" + "；".join(
         f"{k} {m[k]['cost']['all_attempts']['rows']} 列、發送 {m[k]['cost']['all_attempts']['calls_total']} 次、token {m[k]['cost']['all_attempts']['tokens_total']}" for k in MODES) + "。")
@@ -343,7 +351,10 @@ def render_md(res: dict) -> str:
     A("- 缺少資料類的被指出、修正只有 B 一人評分；其餘類別 B、D 都評分並經裁決（決策 57）。")
     A("- 決策 60 的前 5 處核定中，D 原本記 0 是因為評分時看不到封存的標準答案，不是答卷沒有指出；報告限制要寫這點（決策 60）。")
     A("- 盲評不完全：3 份答卷看得出模式（決策 51）；Agent 自己寫的文字也可能提到所在流程。")
-    A("- 待確認：①作業完成率的主要定義（成功 或 格式有效）；②合理拒答率與資料完整卻拒答要用的案例名單；③覆核擋下、Researcher 判定不足的細分（決策 49 第二節）要用主張標註與案例名單，本表只列到大類。")
+    A("- 已確認（決策 62）：作業完成率用格式有效；合理拒答率與資料完整卻拒答由組長端用案例名單補上。"
+        if res["allow_flags_given"] else
+        "- 已確認（決策 62）：作業完成率用格式有效。合理拒答率與資料完整卻拒答要用案例名單（只在組長端）。")
+    A("- 覆核擋下、Researcher 判定不足的細分（決策 49 第二節）沒有做，本表只列到大類。")
     A("")
     return "\n".join(L) + "\n"
 
@@ -358,6 +369,19 @@ def main(argv: list[str] | None = None) -> int:
     js = json.dumps(res, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
     md = render_md(res)
     if args.check:
+        stored = json.loads(OUT_JSON.read_text(encoding="utf-8"))
+        if stored.get("allow_flags_given") and args.allow_flags is None:
+            # 案例名單只在組長端（決策 62）：沒有名單時略過合理拒答率兩欄，其餘數字逐項比對
+            def strip(d: dict) -> dict:
+                d = json.loads(json.dumps(d))
+                d.pop("allow_flags_given", None)
+                for mo in d["modes"].values():
+                    for k in ("reasonable_refusal", "allowed_cases_runs", "complete_data_but_refused"):
+                        mo["refusal"].pop(k, None)
+                return d
+            same = strip(stored) == strip(res)
+            print("一致（合理拒答率要案例名單，這兩欄沒有比對）" if same else "不一致")
+            return 0 if same else 1
         same = OUT_JSON.read_text(encoding="utf-8") == js and OUT_MD.read_text(encoding="utf-8") == md
         print("一致" if same else "不一致")
         return 0 if same else 1

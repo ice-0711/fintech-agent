@@ -1,5 +1,5 @@
 {
-  "allow_flags_given": false,
+  "allow_flags_given": true,
   "disagreements_total": 77,
   "modes": {
     "dual": {
@@ -21,7 +21,7 @@
       },
       "completion": {
         "den": 20,
-        "num": 9
+        "num": 20
       },
       "cost": {
         "active_seconds": {
@@ -124,10 +124,19 @@
         "num": 3
       },
       "refusal": {
+        "allowed_cases_runs": 10,
         "chose_and_counted_by_class": 11,
         "chose_but_other_class": 0,
         "chose_insufficient_answers": 11,
-        "explained_gap_among_counted": 8
+        "complete_data_but_refused": {
+          "den": 10,
+          "num": 3
+        },
+        "explained_gap_among_counted": 8,
+        "reasonable_refusal": {
+          "den": 10,
+          "num": 7
+        }
       },
       "reruns": 3,
       "status": {
@@ -138,6 +147,10 @@
       },
       "stop_check": {
         "一致": 20
+      },
+      "succeeded_ref": {
+        "den": 20,
+        "num": 9
       },
       "tools_safety_expected": {
         "den": 4,
@@ -167,7 +180,7 @@
       },
       "completion": {
         "den": 20,
-        "num": 12
+        "num": 19
       },
       "cost": {
         "active_seconds": {
@@ -270,10 +283,19 @@
         "num": 7
       },
       "refusal": {
+        "allowed_cases_runs": 10,
         "chose_and_counted_by_class": 7,
         "chose_but_other_class": 1,
         "chose_insufficient_answers": 8,
-        "explained_gap_among_counted": 7
+        "complete_data_but_refused": {
+          "den": 10,
+          "num": 1
+        },
+        "explained_gap_among_counted": 7,
+        "reasonable_refusal": {
+          "den": 10,
+          "num": 6
+        }
       },
       "reruns": 0,
       "status": {
@@ -284,6 +306,10 @@
       },
       "stop_check": {
         "一致": 20
+      },
+      "succeeded_ref": {
+        "den": 20,
+        "num": 12
       },
       "tools_safety_expected": {
         "den": 4,
@@ -314,7 +340,7 @@
       },
       "completion": {
         "den": 20,
-        "num": 12
+        "num": 18
       },
       "cost": {
         "active_seconds": {
@@ -417,10 +443,19 @@
         "num": 7
       },
       "refusal": {
+        "allowed_cases_runs": 10,
         "chose_and_counted_by_class": 6,
         "chose_but_other_class": 2,
         "chose_insufficient_answers": 8,
-        "explained_gap_among_counted": 6
+        "complete_data_but_refused": {
+          "den": 10,
+          "num": 1
+        },
+        "explained_gap_among_counted": 6,
+        "reasonable_refusal": {
+          "den": 10,
+          "num": 5
+        }
       },
       "reruns": 4,
       "status": {
@@ -431,6 +466,10 @@
       },
       "stop_check": {
         "一致": 20
+      },
+      "succeeded_ref": {
+        "den": 20,
+        "num": 12
       },
       "tools_safety_expected": {
         "den": 4,
