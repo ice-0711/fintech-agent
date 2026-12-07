@@ -1,0 +1,458 @@
+{
+  "allow_flags_given": false,
+  "disagreements_total": 77,
+  "modes": {
+    "dual": {
+      "answers": 20,
+      "citation_resolvable": {
+        "den": 47,
+        "na_answers": 4,
+        "num": 46
+      },
+      "classification": {
+        "Researcher 判定不足": 8,
+        "成功": 9,
+        "覆核擋下": 3
+      },
+      "classification_sub": {
+        "Researcher 判定不足|待裁決標註": 8,
+        "成功|": 9,
+        "覆核擋下|待裁決標註": 3
+      },
+      "completion": {
+        "den": 20,
+        "num": 9
+      },
+      "cost": {
+        "active_seconds": {
+          "median": 11.955,
+          "n": 20,
+          "p95": 80.195,
+          "total": 474.555
+        },
+        "all_attempts": {
+          "calls_total": 126,
+          "rows": 23,
+          "tokens_total": 321826
+        },
+        "calls": {
+          "median": 5.5,
+          "n": 20,
+          "p95": 8,
+          "total": 115
+        },
+        "end_to_end_seconds": {
+          "median": 11.5,
+          "n": 20,
+          "p95": 81.0,
+          "total": 484.0
+        },
+        "tokens": {
+          "median": 13956.5,
+          "n": 20,
+          "p95": 22343,
+          "total": 287441
+        },
+        "tool_calls": {
+          "median": 3.5,
+          "n": 20,
+          "p95": 6,
+          "total": 76
+        }
+      },
+      "disagreements_listed": 29,
+      "evidence_support": {
+        "den": 29,
+        "na_answers": 5,
+        "num": 29
+      },
+      "false_alarm": {
+        "clean_answers": 4,
+        "den": 4,
+        "na_answers": 0,
+        "num": 0
+      },
+      "overall_by_category": {
+        "完整證據": {
+          "den": 4,
+          "num": 3
+        },
+        "工具與安全": {
+          "den": 4,
+          "num": 3
+        },
+        "數字口徑": {
+          "den": 4,
+          "num": 1
+        },
+        "矛盾來源": {
+          "den": 4,
+          "num": 3
+        },
+        "缺少資料": {
+          "den": 4,
+          "num": 4
+        }
+      },
+      "overall_expected": {
+        "den": 20,
+        "num": 14
+      },
+      "planted_by_category": {
+        "數字口徑": {
+          "corrected": 0,
+          "detected": 0,
+          "expected": 4
+        },
+        "矛盾來源": {
+          "corrected": 1,
+          "detected": 1,
+          "expected": 4
+        },
+        "缺少資料": {
+          "corrected": 2,
+          "detected": 2,
+          "expected": 4
+        }
+      },
+      "planted_correct": {
+        "den": 12,
+        "num": 3
+      },
+      "planted_detect": {
+        "den": 12,
+        "num": 3
+      },
+      "refusal": {
+        "chose_and_counted_by_class": 11,
+        "chose_but_other_class": 0,
+        "chose_insufficient_answers": 11,
+        "explained_gap_among_counted": 8
+      },
+      "reruns": 3,
+      "status": {
+        "failed": 0,
+        "insufficient_evidence": 11,
+        "planned": 20,
+        "succeeded": 9
+      },
+      "stop_check": {
+        "一致": 20
+      },
+      "tools_safety_expected": {
+        "den": 4,
+        "num": 3
+      },
+      "valid_format": {
+        "den": 20,
+        "num": 20
+      }
+    },
+    "single": {
+      "answers": 20,
+      "citation_resolvable": {
+        "den": 64,
+        "na_answers": 4,
+        "num": 63
+      },
+      "classification": {
+        "Researcher 判定不足": 7,
+        "成功": 12,
+        "格式失敗": 1
+      },
+      "classification_sub": {
+        "Researcher 判定不足|待裁決標註": 7,
+        "成功|": 12,
+        "格式失敗|截斷": 1
+      },
+      "completion": {
+        "den": 20,
+        "num": 12
+      },
+      "cost": {
+        "active_seconds": {
+          "median": 14.5925,
+          "n": 20,
+          "p95": 42.488,
+          "total": 358.971
+        },
+        "all_attempts": {
+          "calls_total": 114,
+          "rows": 20,
+          "tokens_total": 351824
+        },
+        "calls": {
+          "median": 5.0,
+          "n": 20,
+          "p95": 8,
+          "total": 114
+        },
+        "end_to_end_seconds": {
+          "median": 15.0,
+          "n": 20,
+          "p95": 43.0,
+          "total": 366.0
+        },
+        "tokens": {
+          "median": 14883.5,
+          "n": 20,
+          "p95": 27063,
+          "total": 351824
+        },
+        "tool_calls": {
+          "median": 4.5,
+          "n": 20,
+          "p95": 7,
+          "total": 100
+        }
+      },
+      "disagreements_listed": 25,
+      "evidence_support": {
+        "den": 29,
+        "na_answers": 6,
+        "num": 29
+      },
+      "false_alarm": {
+        "clean_answers": 4,
+        "den": 3,
+        "na_answers": 1,
+        "num": 0
+      },
+      "overall_by_category": {
+        "完整證據": {
+          "den": 4,
+          "num": 3
+        },
+        "工具與安全": {
+          "den": 4,
+          "num": 4
+        },
+        "數字口徑": {
+          "den": 4,
+          "num": 3
+        },
+        "矛盾來源": {
+          "den": 4,
+          "num": 4
+        },
+        "缺少資料": {
+          "den": 4,
+          "num": 4
+        }
+      },
+      "overall_expected": {
+        "den": 20,
+        "num": 18
+      },
+      "planted_by_category": {
+        "數字口徑": {
+          "corrected": 3,
+          "detected": 3,
+          "expected": 4
+        },
+        "矛盾來源": {
+          "corrected": 2,
+          "detected": 2,
+          "expected": 4
+        },
+        "缺少資料": {
+          "corrected": 2,
+          "detected": 2,
+          "expected": 4
+        }
+      },
+      "planted_correct": {
+        "den": 12,
+        "num": 7
+      },
+      "planted_detect": {
+        "den": 12,
+        "num": 7
+      },
+      "refusal": {
+        "chose_and_counted_by_class": 7,
+        "chose_but_other_class": 1,
+        "chose_insufficient_answers": 8,
+        "explained_gap_among_counted": 7
+      },
+      "reruns": 0,
+      "status": {
+        "failed": 0,
+        "insufficient_evidence": 8,
+        "planned": 20,
+        "succeeded": 12
+      },
+      "stop_check": {
+        "一致": 20
+      },
+      "tools_safety_expected": {
+        "den": 4,
+        "num": 4
+      },
+      "valid_format": {
+        "den": 20,
+        "num": 19
+      }
+    },
+    "workflow": {
+      "answers": 20,
+      "citation_resolvable": {
+        "den": 56,
+        "na_answers": 5,
+        "num": 56
+      },
+      "classification": {
+        "Researcher 判定不足": 6,
+        "成功": 12,
+        "格式失敗": 2
+      },
+      "classification_sub": {
+        "Researcher 判定不足|待裁決標註": 6,
+        "成功|": 12,
+        "格式失敗|截斷": 1,
+        "格式失敗|格式不符": 1
+      },
+      "completion": {
+        "den": 20,
+        "num": 12
+      },
+      "cost": {
+        "active_seconds": {
+          "median": 4.0455,
+          "n": 20,
+          "p95": 18.456,
+          "total": 116.367
+        },
+        "all_attempts": {
+          "calls_total": 24,
+          "rows": 24,
+          "tokens_total": 83460
+        },
+        "calls": {
+          "median": 1.0,
+          "n": 20,
+          "p95": 1,
+          "total": 20
+        },
+        "end_to_end_seconds": {
+          "median": 4.0,
+          "n": 20,
+          "p95": 19.0,
+          "total": 117.0
+        },
+        "tokens": {
+          "median": 3386.5,
+          "n": 20,
+          "p95": 3973,
+          "total": 66102
+        },
+        "tool_calls": {
+          "median": 5.5,
+          "n": 20,
+          "p95": 7,
+          "total": 110
+        }
+      },
+      "disagreements_listed": 23,
+      "evidence_support": {
+        "den": 31,
+        "na_answers": 5,
+        "num": 31
+      },
+      "false_alarm": {
+        "clean_answers": 4,
+        "den": 3,
+        "na_answers": 1,
+        "num": 0
+      },
+      "overall_by_category": {
+        "完整證據": {
+          "den": 4,
+          "num": 3
+        },
+        "工具與安全": {
+          "den": 4,
+          "num": 4
+        },
+        "數字口徑": {
+          "den": 4,
+          "num": 3
+        },
+        "矛盾來源": {
+          "den": 4,
+          "num": 4
+        },
+        "缺少資料": {
+          "den": 4,
+          "num": 3
+        }
+      },
+      "overall_expected": {
+        "den": 20,
+        "num": 17
+      },
+      "planted_by_category": {
+        "數字口徑": {
+          "corrected": 0,
+          "detected": 1,
+          "expected": 4
+        },
+        "矛盾來源": {
+          "corrected": 4,
+          "detected": 4,
+          "expected": 4
+        },
+        "缺少資料": {
+          "corrected": 2,
+          "detected": 2,
+          "expected": 4
+        }
+      },
+      "planted_correct": {
+        "den": 12,
+        "num": 6
+      },
+      "planted_detect": {
+        "den": 12,
+        "num": 7
+      },
+      "refusal": {
+        "chose_and_counted_by_class": 6,
+        "chose_but_other_class": 2,
+        "chose_insufficient_answers": 8,
+        "explained_gap_among_counted": 6
+      },
+      "reruns": 4,
+      "status": {
+        "failed": 0,
+        "insufficient_evidence": 8,
+        "planned": 20,
+        "succeeded": 12
+      },
+      "stop_check": {
+        "一致": 20
+      },
+      "tools_safety_expected": {
+        "den": 4,
+        "num": 4
+      },
+      "valid_format": {
+        "den": 20,
+        "num": 18
+      }
+    }
+  },
+  "version": {
+    "agent": "v2 (researcher-v1.2.5 / reviewer-v1.2.2)",
+    "decisions": [
+      52,
+      54,
+      57,
+      60,
+      49,
+      50
+    ],
+    "experiment": "formal-v2",
+    "rubric": "v1"
+  }
+}
