@@ -125,7 +125,13 @@ def main() -> None:
     ap.add_argument("--out", required=True)
     ap.add_argument("--title", default="v1.2 一致性回歸：已發布報告（第 1 批）")
     ap.add_argument("--captured", default="2026-11-18（台北）")
+    ap.add_argument("--scope", default="Render 上全部 4 個已發布 LIVE 版本（含 2 個舊版）")
+    ap.add_argument("--agent", action="append", default=[], metavar="RV=LABEL",
+                    help="Agent version of a report version (e.g. rv-…=Agent v2). When given, the summary is split into "
+                         "one table per Agent version and every row names it, so v1 and v2 never share a table.")
+    ap.add_argument("--note", action="append", default=[], help="Extra bullet under the scope line (repeatable).")
     a = ap.parse_args()
+    agent_of = dict(x.split("=", 1) for x in a.agent)
     base = Path(a.dir)
     http = json.loads(Path(a.http).read_text(encoding="utf-8"))
     results = []
@@ -147,19 +153,39 @@ def main() -> None:
              "- 方法：同一個 report_version_id 的「核准 JSON（網頁的資料來源）」「網頁顯示文字」「PDF 文字」三方比對；"
              "以 JSON 為準，逐項在網頁與 PDF（去除空白，因 PDF 會換行）找同一字串；應為 NA 的值兩邊都要顯示 NA。"
              "程式：`scripts/w10_consistency_check.py`，原始擷取檔不放 repo。",
-             "- 範圍：Render 上全部 4 個已發布 LIVE 版本（含 2 個舊版）；3 份 FIXTURE 沒有 PDF、不屬正式輸出，另列於回歸紀錄。", ""]
-    lines += ["## 總表", "", "| 版本 | 檔別 | 最新 | PDF 頁數 | PDF sha256＝報告 pdf_hash | 預覽＝下載（位元組） | 304 | 比對項目 | 網頁缺 | PDF 缺 |",
-              "|---|---|---|---|---|---|---|---|---|---|"]
-    for r in results:
+             f"- 範圍：{a.scope}；3 份 FIXTURE 沒有 PDF、不屬正式輸出，另列於回歸紀錄。",
+             *[f"- {n}" for n in a.note], ""]
+
+    def summary_row(r: dict) -> str:
         h = r["http"]
         miss_w = [x for x in r["rows"] if not x["web"]]
         miss_p = [x for x in r["rows"] if not x["pdf"]]
-        lines.append(f"| `{r['rv']}` | {r['ticker']} 第 {r['version_no']} 版 | {'是' if r['is_latest'] else '否（舊版）'} | {r['pages']} | "
-                     f"{'✅' if r['pdf_sha256'] == r['pdf_hash_field'] else '❌'} | {'✅' if h.get('same_bytes') else '❌'} | "
-                     f"{h.get('etag304')} | {len(r['rows'])} | {len(miss_w)} | {len(miss_p)} |")
-    lines.append("")
+        agent = f" {agent_of[r['rv']]} |" if agent_of else ""
+        return (f"| `{r['rv']}` | 報告第 {r['version_no']} 版（{r['ticker']}） |{agent} {'是' if r['is_latest'] else '否（舊版）'} | {r['pages']} | "
+                f"{'✅' if r['pdf_sha256'] == r['pdf_hash_field'] else '❌'} | {'✅' if h.get('same_bytes') else '❌'} | "
+                f"{h.get('etag304')} | {len(r['rows'])} | {len(miss_w)} | {len(miss_p)} |") if agent_of else (
+                f"| `{r['rv']}` | {r['ticker']} 第 {r['version_no']} 版 | {'是' if r['is_latest'] else '否（舊版）'} | {r['pages']} | "
+                f"{'✅' if r['pdf_sha256'] == r['pdf_hash_field'] else '❌'} | {'✅' if h.get('same_bytes') else '❌'} | "
+                f"{h.get('etag304')} | {len(r['rows'])} | {len(miss_w)} | {len(miss_p)} |")
+
+    if agent_of:
+        lines += ["## 總表", "", "依 Agent 版本分表（AGENTS.md 第二節第 2 點：v1、v2 不放同一張表）。檔名與表中的「第 N 版」是報告版次，不是 Agent 版本。", ""]
+        for label in sorted({agent_of[r["rv"]] for r in results}):
+            group = [r for r in results if agent_of[r["rv"]] == label]
+            lines += [f"### {label} 產出（{len(group)} 個版本）", "",
+                      "| 版本 | 報告 | Agent | 最新 | PDF 頁數 | PDF sha256＝報告 pdf_hash | 預覽＝下載（位元組） | 304 | 比對項目 | 網頁缺 | PDF 缺 |",
+                      "|---|---|---|---|---|---|---|---|---|---|---|"]
+            lines += [summary_row(r) for r in group]
+            lines.append("")
+    else:
+        lines += ["## 總表", "", "| 版本 | 檔別 | 最新 | PDF 頁數 | PDF sha256＝報告 pdf_hash | 預覽＝下載（位元組） | 304 | 比對項目 | 網頁缺 | PDF 缺 |",
+                  "|---|---|---|---|---|---|---|---|---|---|"]
+        lines += [summary_row(r) for r in results]
+        lines.append("")
     for r in results:
-        lines += [f"## {r['ticker']} 第 {r['version_no']} 版 `{r['rv']}`", "",
+        head = (f"## 報告第 {r['version_no']} 版（{r['ticker']}，{agent_of[r['rv']]}） `{r['rv']}`" if agent_of
+                else f"## {r['ticker']} 第 {r['version_no']} 版 `{r['rv']}`")
+        lines += [head, "",
                   f"- PDF：{r['pages']} 頁，sha256 `{r['pdf_sha256']}`；預覽與下載回傳同一份位元組。",
                   "", "| 類別 | 項目 | 應顯示 | 網頁 | PDF |", "|---|---|---|---|---|"]
         for x in r["rows"]:
