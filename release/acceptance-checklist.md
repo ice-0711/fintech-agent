@@ -34,7 +34,7 @@
 | N01 | 季度／YTD／TTM 與年度相容 | B（資料）、D（驗證） | 通過：11/06 簽核；W12 回歸沒有退步（D，12/06） | `handoff/W06-gate-v12.md` 第 2 節；`evaluation/v12-final-regression.md` 第四節 |
 | N02 | 同業與參照角色、五項指標、NA、可得時間 | A | 通過：11/06 簽核；A 12/02 在 Render 複驗，D 確認與簽核時一致 | `ui/v12-final-checks.md` 第一節 |
 | N03 | 收藏與已發布清單、狀態與時間 | A | 通過：11/06 簽核；故障期間修正後的畫面 D 接受 | 同上 |
-| N04 | 歷史可得時間、調整價格、NA 分母 | D | 測試通過（前瞻與保留集防護 68 項，D 12/06）；請 D 在本表確認後，組長簽核 | `tests/test_forward_guard.py`、`tests/test_forward_eval.py`；`evaluation/v12-final-regression.md` 第四節 |
+| N04 | 歷史可得時間、調整價格、NA 分母 | D | 通過：前瞻與保留集防護 68 項（D 12/06、12/08 重跑）；D 12/08 確認 | `tests/test_forward_guard.py`、`tests/test_forward_eval.py`；`evaluation/v12-final-regression.md` 第四節 |
 | N05 | 線上 PDF 持久、手機可讀、未核准版本被拒 | A | 通過：D 12/06 簽核（手機實機 iPhone 16／iOS 26.6.1／Safari／4G） | `ui/v12-final-checks.md`；`design/final-web-pdf-acceptance.md` |
 | N06 | 圖的來源、上限、2D、0 次模型呼叫（條件式） | — | 不驗收（F06 延後） | 決策第五節 |
 | N07 | Researcher 選工具、Reviewer 發現矛盾後補查 | 組長、D | 通過，附限制（11/06 簽核） | `handoff/W06-gate-v12.md` 第 2 節 |
@@ -62,5 +62,5 @@
 ## 六、簽核
 
 - A 技術交叉檢查：＿＿＿＿（日期：＿＿）
-- D 技術交叉檢查（含 N04 確認）：＿＿＿＿（日期：＿＿）
+- D 技術交叉檢查（含 N04 確認）：D 已核對（12/08 群組回覆：負責的 N01、N04、N07、E02–E05、E09、E10 都對過；重跑測試 577 passed、凍結一致；N04 確認通過）（日期：2026-12-08）
 - 組長定案：＿＿＿＿（日期：＿＿）
