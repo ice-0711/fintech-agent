@@ -142,6 +142,21 @@ def compute(data: dict) -> dict:
                 "corrected": sum(int(r["planted_corrected"]) for r in pl if r["category"] == c)}
             for c in PLANTED_CATS}
 
+        # 拆分（組長 12/08）：三類植入錯誤的答卷，依 run 的結果分組（classification-v2.csv 的分類），
+        # 看被指出、修正的錯誤是出在停下來的答卷，還是有產出報告的答卷。
+        groups = {"產出報告": [], "停在證據不足": [], "格式失敗": [], "其他": []}
+        for r in pl:
+            c = cls.get(r["plan_run"], {}).get("category", "")
+            g = ("產出報告" if c == "成功" else "停在證據不足" if c in COUNTED_AS_CHOSEN
+                 else "格式失敗" if c == "格式失敗" else "其他")
+            groups[g].append(r)
+        m["planted_by_outcome"] = {
+            g: {"answers": len(rs),
+                "expected": sum(int(r["planted_expected"]) for r in rs),
+                "detected": sum(int(r["planted_detected"]) for r in rs),
+                "corrected": sum(int(r["planted_corrected"]) for r in rs)}
+            for g, rs in groups.items()}
+
         # 誤報率：只看完整證據類；NA（沒產出合格草稿）另註
         cl = [r for r in a if r["category"] == CLEAN]
         m["false_alarm"] = {"num": sum(1 for r in cl if r["false_alarm"] == "有"),
@@ -287,6 +302,22 @@ def render_md(res: dict) -> str:
     A("")
     A("（儲存格格式：被指出／修正／植入。）")
     A("")
+    A("## 表 5-3d　植入錯誤依 run 的結果拆分")
+    A("")
+    A("範圍是矛盾來源、數字口徑、缺少資料三類的答卷（每個模式 12 份）。依 run 的結果分三組，分類用 `classification-v2.csv`：產出報告（成功）、停在證據不足（覆核擋下或 Researcher 判定不足）、格式失敗。")
+    A("")
+    A("| 模式 | 組別 | 答卷數 | 被指出 | 修正 | 植入 |")
+    A("|---|---|---|---|---|---|")
+    for k in MODES:
+        for g in ("產出報告", "停在證據不足", "格式失敗", "其他"):
+            d = m[k]["planted_by_outcome"][g]
+            if g == "其他" and d["answers"] == 0:
+                continue
+            A(f"| {k} | {g} | {d['answers']} | {frac(d['detected'], d['expected'])} | {frac(d['corrected'], d['expected'])} | {d['expected']} |")
+    A("")
+    A("- 被指出、修正的分母是該組的植入數（每份答卷 1 個）。缺少資料類的被指出、修正只有 B 一人評分，同表 5-3a。")
+    A("- 這張表只依 run 的結果分組，不是因果分析；沒有逐份檢查被指出的錯誤出現在草稿的哪一處。")
+    A("")
     A("## 表 5-3b　拒答")
     A("")
     if res["allow_flags_given"]:
@@ -370,6 +401,7 @@ def main(argv: list[str] | None = None) -> int:
     md = render_md(res)
     if args.check:
         stored = json.loads(OUT_JSON.read_text(encoding="utf-8"))
+        stored_has_split = all("planted_by_outcome" in mo for mo in stored["modes"].values())
         if stored.get("allow_flags_given") and args.allow_flags is None:
             # 案例名單只在組長端（決策 62）：沒有名單時略過合理拒答率兩欄，其餘數字逐項比對
             def strip(d: dict) -> dict:
@@ -378,6 +410,8 @@ def main(argv: list[str] | None = None) -> int:
                 for mo in d["modes"].values():
                     for k in ("reasonable_refusal", "allowed_cases_runs", "complete_data_but_refused"):
                         mo["refusal"].pop(k, None)
+                    if not stored_has_split:  # 輸出檔還是拆分加入前產生的，等組長端重跑後才有這張表
+                        mo.pop("planted_by_outcome", None)
                 return d
             same = strip(stored) == strip(res)
             print("一致（合理拒答率要案例名單，這兩欄沒有比對）" if same else "不一致")
